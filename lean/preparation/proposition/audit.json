@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=1 the generator set is empty and the group is trivial. For n=2 a single free generator gives the infinite cyclic group.",
+      "clause": "strands",
+      "conclusion": "Every allowed n is separately required to satisfy the same conjugacy separation predicate.",
+      "definitions": "Fin (n - 1) supplies the n minus one Artin generators for each permitted value of n.",
+      "dependencies": "The finite index set Fin and natural subtraction are standard Lean definitions. The proposed file elaborated with Mathlib.",
+      "hypotheses": "The hypothesis 1 ≤ n excludes zero strands and ensures the natural subtraction has the intended cardinality.",
+      "nonvacuity": "The n=3 instance has two generators and a braid relation. The question includes nontrivial groups and nonconjugate pairs.",
+      "quantifiers": "The outer universal quantifier ranges over every natural number n with 1 ≤ n, matching every positive strand count.",
+      "scope_and_credit": "The MathOverflow revision asks about braid groups generally. Kourovka 14.12 asks the equivalent remaining n≥3 case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=4 the adjacent pairs are (0,1),(1,2), and the sole distant pair is (0,2). At n=3 only (0,1) is adjacent.",
+      "clause": "artin",
+      "conclusion": "PresentedGroup therefore models the full braid group with all adjacent braid relations and all distant commutations.",
+      "definitions": "The quotient by the normal closure of words s_i s_j s_i (s_j s_i s_j)⁻¹ and s_i s_j (s_j s_i)⁻¹ is the Artin presentation.",
+      "dependencies": "Mathlib PresentedGroup is FreeGroup modulo Subgroup.normalClosure of the relators, as checked in GroupTheory/PresentedGroup.lean.",
+      "hypotheses": "The two branches require i+1=j or i+1<j. Each unordered nonidentical pair appears with its smaller index first, and no self-relation is imposed.",
+      "nonvacuity": "The n=2 presentation has one generator and no relations, showing that the family contains an infinite nontrivial group.",
+      "quantifiers": "For each permitted n the relator set quantifies over all generator pairs i and j in Fin (n - 1).",
+      "scope_and_credit": "Datta 2008.02262v1 gives the B3 Artin presentation in Definition 2.4 and Theorem 4.4 covers only the three-strand case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case x=y fails the nonconjugacy premise. No quotient is demanded for that pair.",
+      "clause": "pair",
+      "conclusion": "The consequent requires a separating quotient for each individual qualifying pair.",
+      "definitions": "Both variables have group type G, which is instantiated by the particular presented braid group.",
+      "dependencies": "Mathlib group operations supply the types of x and y. IsConj expresses group conjugacy.",
+      "hypotheses": "The nonconjugacy premise follows the pair quantifiers, so it applies only to the chosen x and y.",
+      "nonvacuity": "In B2 isomorphic to the integers, the identity and the generator are distinct and are therefore nonconjugate.",
+      "quantifiers": "The two universal quantifiers x and y range independently over every element of the same given group G.",
+      "scope_and_credit": "The second paragraph of the fixed revision quantifies over every pair of elements, and contains no restricted subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conjugate distinct elements are excluded, and equal elements are excluded by conjugacy using the identity.",
+      "clause": "premise",
+      "conclusion": "Only when the premise holds must a normal subgroup witnessing nonconjugacy of quotient images be supplied.",
+      "definitions": "In a group Mathlib isConj_iff states IsConj x y iff there exists c with c*x*c⁻¹=y.",
+      "dependencies": "Mathlib Algebra/Group/Conj.lean includes isConj_iff and isConj_iff_eq for these interpretations.",
+      "hypotheses": "The antecedent ¬ IsConj x y is stronger than inequality for nonabelian groups and matches the source.",
+      "nonvacuity": "Distinct elements of B2 are nonconjugate since conjugacy in a commutative group reduces to equality.",
+      "quantifiers": "The implication is inside the universal quantification over x and y, and its antecedent is precisely negated conjugacy.",
+      "scope_and_credit": "The original wording explicitly says the chosen elements are not conjugate in G, which matches the premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full group is normal but its quotient is trivial and cannot separate a nonconjugate pair. In B2 the subgroup 2Z works for 0 and 1.",
+      "clause": "normal",
+      "conclusion": "The witness N is allowed to depend on both x and y, exactly as the source definition permits.",
+      "definitions": "N is a subgroup of G and N.Normal is the standard group-theoretic normal subgroup condition.",
+      "dependencies": "Subgroup.Normal and QuotientGroup.mk' provide the quotient structure and homomorphism in Mathlib.",
+      "hypotheses": "Normality is required explicitly, so the quotient group and quotient map in the conclusion are well-defined.",
+      "nonvacuity": "The witness 2Z is normal in the abelian infinite cyclic group and its index is two.",
+      "quantifiers": "The existential quantifiers for N and its normality proof occur after the universal pair and nonconjugacy hypothesis.",
+      "scope_and_credit": "The source specifies a finite index normal subgroup and does not impose a uniform single quotient for all pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index-two subgroup 2Z of B2 produces a quotient with exactly two elements. The trivial group has index one in itself.",
+      "clause": "index",
+      "conclusion": "The quotient G/N of a finite-index normal subgroup is a finite group, so it is the required finite separator.",
+      "definitions": "Mathlib Subgroup.FiniteIndex is defined by N.index ≠ 0, with infinite index represented by zero.",
+      "dependencies": "Mathlib GroupTheory/Index.lean explicitly defines FiniteIndex and gives the finite quotient results.",
+      "hypotheses": "Normality and the finite-index requirement are simultaneous constraints on one subgroup, not on separate subgroups.",
+      "nonvacuity": "For n=2 unequal integers can be separated modulo |x-y|+1, which is finite and positive.",
+      "quantifiers": "FiniteIndex is a condition on the same existential subgroup N used in the quotient images of x and y.",
+      "scope_and_credit": "Finite index is present verbatim in the second paragraph and carries no additional uniform bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Separating two different cosets by inequality would not suffice in general. IsConj checks the stronger required separation.",
+      "clause": "quotient",
+      "conclusion": "The conclusion ¬ IsConj (mk' N x) (mk' N y) matches xN and yN being nonconjugate in G/N.",
+      "definitions": "QuotientGroup.mk' N maps an element of G to its coset in the group G/N.",
+      "dependencies": "Mathlib QuotientGroup.mk' is a group homomorphism and Mathlib IsConj is evaluated in its codomain.",
+      "hypotheses": "The earlier normality hypothesis supplies the quotient group, and the earlier finite-index condition makes it finite.",
+      "nonvacuity": "In the order-two quotient of B2, the identity and generator have two distinct images, which are nonconjugate there.",
+      "quantifiers": "The same N is used for both quotient images, and the final negated conjugacy is inside the existential witness.",
+      "scope_and_credit": "This reproduces the last assertion of the source definition, preserving both the quotient and the nonconjugacy test.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "944636e0300ad73083c22f440a648f1c67b0a452d8d40321ae60bee66c4206b8",
+  "repository": "lean4human/L4H-20261218-180354-244E-BraidGroupConjugacySeparability",
+  "reviewer_operation": "site-review-q3tMkmxj9FuxMuJG41a3JeuLjob4hb55n6oTa2d7sU0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete fixed revision has three paragraphs. The first is attribution to previous discussion. The second supplies the quantifiers, nonconjugacy premise, finite index normal subgroup, and nonconjugate quotient images. The last asks that property of the entire braid group family. In Lean, the outer strand quantifier and Artin presentation encode the last paragraph, while the definition conjugacySeparableMO encodes every part of the second paragraph. No mathematical claim in the revision is omitted.",
+  "source_digest": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083",
+  "target_id": "proposition"
+}
