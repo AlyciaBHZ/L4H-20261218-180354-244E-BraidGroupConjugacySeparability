@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-180354-244E-BraidGroupConjugacySeparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "726b5572ccfaa2198ffa1ab815348634b9b6c12058991c86901f52dd42e18495",
+      "source": {
+        "revision": "e6a098b9c6f1f615e04e55ea82e2db482f321fdf",
+        "path": "README.md",
+        "sha256": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083",
+        "authors": [
+          "Yu. I. Merzlyakov",
+          "J. S. Birman"
+        ],
+        "locator": "MathOverflow question 237029, revision one, body paragraphs two and three",
+        "prior_credit": "Ehud Meir restated the question on MathOverflow, crediting a previous discussion. The Kourovka Notebook attributes the problem to Yu. I. Merzlyakov and J. S. Birman and lists V. G. Bardakov at the end of the entry. Amitesh Datta gives a proof for three strands."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$ and every pair $x,y$ of nonconjugate elements of the braid group $B_n$, does there exist a normal subgroup $N$ of finite index in $B_n$ such that $xN$ and $yN$ are not conjugate in $B_n/N$?",
+          "title": "Conjugacy separability of braid groups",
+          "value": "Can finite quotients distinguish any two different conjugacy classes of braids, regardless of strand count?"
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$ 和辫群 $B_n$ 中任意两个不共轭的元素 $x,y$，是否都存在 $B_n$ 的有限指数正规子群 $N$，使 $xN$ 与 $yN$ 在 $B_n/N$ 中仍不共轭？",
+          "title": "辫群的共轭可分性",
+          "value": "能否用有限商区分任意股数辫群中两个不同的共轭类？"
+        }
+      }
+    }
+  }
 }
