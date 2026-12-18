@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "braid groups",
+      "id": "strands",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_n$",
+      "id": "artin",
+      "lean_fragment": "PresentedGroup (braidRelators n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every two elements",
+      "id": "pair",
+      "lean_fragment": "∀ x y : G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "which are not conjugate",
+      "id": "premise",
+      "lean_fragment": "¬ IsConj x y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a finite index normal subgroup",
+      "id": "normal",
+      "lean_fragment": "∃ N : Subgroup G, ∃ _h : N.Normal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite index",
+      "id": "index",
+      "lean_fragment": "N.FiniteIndex",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are not conjugate in",
+      "id": "quotient",
+      "lean_fragment": "¬ IsConj (QuotientGroup.mk' N x) (QuotientGroup.mk' N y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6a098b9c6f1f615e04e55ea82e2db482f321fdf",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for separation for the entire family of braid groups. The finite witness can depend on the two braids.",
+      "credit": "Ehud Meir restated the question on MathOverflow, crediting a previous discussion. The Kourovka Notebook attributes the problem to Yu. I. Merzlyakov and J. S. Birman and lists V. G. Bardakov at the end of the entry. Amitesh Datta gives a proof for three strands.",
+      "motivation": "A finite quotient may collapse distinct conjugacy classes. Can one always choose a quotient that keeps the given pair apart?",
+      "statement": "For every integer $n\\ge 1$ and every pair $x,y$ of nonconjugate elements of the braid group $B_n$, does there exist a normal subgroup $N$ of finite index in $B_n$ such that $xN$ and $yN$ are not conjugate in $B_n/N$?",
+      "title": "Conjugacy separability of braid groups"
+    },
+    "zh": {
+      "contribution": "题目覆盖所有股数，允许针对每一对辫子分别选取有限商。",
+      "credit": "Ehud Meir 在 MathOverflow 重新提出这个问题并给出定义。《考罗夫卡笔记》第十四期将问题归于 Yu. I. Merzlyakov 和 J. S. Birman，题末署名 V. G. Bardakov。Amitesh Datta 给出了三股情形的一种证明。",
+      "motivation": "不同的共轭类在有限商中可能合并。对给定的一对辫子，总能选出保留这一区别的有限商吗？",
+      "statement": "对每个整数 $n\\ge 1$ 和辫群 $B_n$ 中任意两个不共轭的元素 $x,y$，是否都存在 $B_n$ 的有限指数正规子群 $N$，使 $xN$ 与 $yN$ 在 $B_n/N$ 中仍不共轭？",
+      "title": "辫群的共轭可分性"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-180354-244E-BraidGroupConjugacySeparability",
+  "review_scope": {
+    "boundary_cases": "The one-strand group is trivial. The two-strand group is infinite cyclic, where reduction modulo one more than the absolute difference separates different integers. Thus the range from three strands in the older question gives the same open part.",
+    "correspondence": {
+      "conclusion": "The cosets of the two braids are not conjugate in the same finite quotient.",
+      "correspondence": "Each relation word is the left side times the inverse of the right side. Consecutive indices impose the braid relation. Taking only the smaller index first covers each nonadjacent commuting pair. IsConj in a group is conjugacy by a group element. Normality makes the quotient a group and finite index makes it finite. The quotient homomorphism sends both elements to the indicated cosets.",
+      "definitions": "The second paragraph defines conjugacy separability. The third asks it for the braid groups. PresentedGroup takes the quotient of the free group by the normal closure of the relators. The indices run from zero, so generator i represents the crossing with one-based label i plus one.",
+      "hypotheses": "Use the full Artin braid group with generators $\\sigma_1,\\ldots,\\sigma_{n-1}$. Adjacent generators satisfy $\\sigma_i\\sigma_{i+1}\\sigma_i=\\sigma_{i+1}\\sigma_i\\sigma_{i+1}$, and generators with $|i-j|>1$ commute. The subgroup may depend on the pair.",
+      "reviewer": "site-review-q3tMkmxj9FuxMuJG41a3JeuLjob4hb55n6oTa2d7sU0",
+      "scope": "The first paragraph points to an earlier discussion and contributes no separate assertion. The definition is incorporated into the only mathematical question. Neither a pure braid subgroup nor one fixed finite quotient suffices.",
+      "source_statement": "For every integer $n\\ge 1$ and every pair $x,y$ of nonconjugate elements of the braid group $B_n$, does there exist a normal subgroup $N$ of finite index in $B_n$ such that $xN$ and $yN$ are not conjugate in $B_n/N$?"
+    },
+    "dependencies": "Mathlib free and presented groups, conjugacy, subgroup index and quotient homomorphisms. Artin presentation as in Datta, page two.",
+    "domains": "Positive strand counts, the full Artin braid group, two group elements and finite-index normal subgroups.",
+    "nonvacuity": "In the two-strand group the identity and a generator are not conjugate. Their images differ in the quotient of order two.",
+    "preparer": "site-publication-e6a098b9c6f1f615e04e55ea82e2db482f321fdf",
+    "reviewer": "site-review-q3tMkmxj9FuxMuJG41a3JeuLjob4hb55n6oTa2d7sU0",
+    "source_sha256": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083",
+    "target_digest": "726b5572ccfaa2198ffa1ab815348634b9b6c12058991c86901f52dd42e18495"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu. I. Merzlyakov",
+      "J. S. Birman"
+    ],
+    "locator": "MathOverflow question 237029, revision one, body paragraphs two and three",
+    "path": "README.md",
+    "prior_credit": "Ehud Meir restated the question on MathOverflow, crediting a previous discussion. The Kourovka Notebook attributes the problem to Yu. I. Merzlyakov and J. S. Birman and lists V. G. Bardakov at the end of the entry. Amitesh Datta gives a proof for three strands.",
+    "revision": "e6a098b9c6f1f615e04e55ea82e2db482f321fdf",
+    "sha256": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083"
+  },
+  "source_digest": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083",
+  "sources": {
+    "README.md": {
+      "sha256": "3b449684dc02d596e18f57db8f289c30f9b98af2c8da0282cf48c5d8ea693083"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef braidRelators (n : ℕ) : Set (FreeGroup (Fin (n - 1))) :=\n  let s : Fin (n - 1) → FreeGroup (Fin (n - 1)) := FreeGroup.of\n  {w | ∃ i j : Fin (n - 1),\n    (i.val + 1 = j.val ∧ w = s i * s j * s i * (s j * s i * s j)⁻¹) ∨\n    (i.val + 1 < j.val ∧ w = s i * s j * (s j * s i)⁻¹)}\n\ndef conjugacySeparableMO (G : Type) [Group G] : Prop :=\n  ∀ x y : G, ¬ IsConj x y →\n    ∃ N : Subgroup G, ∃ _h : N.Normal,\n      N.FiniteIndex ∧ ¬ IsConj (QuotientGroup.mk' N x) (QuotientGroup.mk' N y)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → conjugacySeparableMO (PresentedGroup (braidRelators n))\n",
+    "state": "preparing",
+    "target_digest": "726b5572ccfaa2198ffa1ab815348634b9b6c12058991c86901f52dd42e18495"
+  },
+  "target_id": "proposition"
+}
