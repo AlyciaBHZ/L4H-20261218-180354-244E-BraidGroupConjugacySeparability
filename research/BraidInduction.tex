@@ -1,0 +1,1272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Conjugacy separability of Artin braid groups\\
+by induction on marked points}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof for review that pure mapping class groups
+of punctured spheres are hereditarily conjugacy separable.
+This implies conjugacy separability of all Artin braid groups.
+The induction approximates a specified conjugator in the
+profinite completion. Its main ingredients are an intersection
+test for lifted curves, a trace obstruction to nonintegral
+turns, and simultaneous matching of paths across the pieces of a
+reducible mapping class. Free-by-cyclic conjugacy separability
+enters both the projection argument and the matching of paths.
+The argument does not require profinite rigidity of lattices.
+\end{abstract}
+
+\section{The question}
+
+A group is conjugacy separable if for every pair of nonconjugate
+elements there is a finite quotient in which their images remain
+nonconjugate. Equivalently each conjugacy class is closed in the
+profinite topology. We address Problem 14.12 in the Kourovka
+Notebook~\cite{Kou}, attributed to Yu.~I.~Merzlyakov and
+J.~S.~Birman and signed by V.~G.~Bardakov. The question asks this
+for all Artin braid groups $B_n$, $n\ge3$. E.~Meir asked it again
+on MathOverflow~\cite{Meir}. Datta~\cite[Theorem~4.4]{Datta}
+gives a proof for $B_3$ and discusses the earlier three-manifold
+argument. Jakob, Kamgarpour, Le and Trinh~\cite[Section~2.1.3]{JKLT}
+list the question for $n\ge4$ as open.
+
+We prove the statement for all ranks in
+Theorem~\ref{braid-general}. The proof is independent of the
+conditional lattice argument in our earlier note. We first treat
+point pushes around filling curves, then induct using the Birman
+exact sequence. The key to the induction is to approximate every
+given conjugator, so that one can impose several simultaneous
+constraints after cutting. We use this extra information on
+smaller spheres to match paths on a piece where the return
+map is trivial. On a piece with pseudo-Anosov return map the
+centralizer after capping is cyclic, and a free-by-cyclic group
+detects which powers can match a path. Boundary twist parameters
+couple the two kinds of pieces.
+
+\section{A trace obstruction to nonintegral turns}
+\label{trace-section}
+
+For a group $F$, write $\widehat F$ for the profinite completion.
+For $b\in F$ and $t\in\widehat{\mathbb Z}$ write $b^t$ for the
+image of $t$ under the continuous extension of $n\mapsto b^n$.
+Call $t$ integral if it belongs to the diagonal copy of $\mathbb Z$.
+
+\begin{theorem}\label{trace}
+Let $F$ be a free group of finite rank, and let $b\in F$ be
+nontrivial and not a proper power. Suppose $k\ge1$,
+$h_1,\ldots,h_k\in F\setminus\langle b\rangle$ and
+$t_1,\ldots,t_k\in\widehat{\mathbb Z}\setminus\mathbb Z$.
+Then
+\[
+ b^{t_1}h_1\cdots b^{t_k}h_k
+\]
+is not conjugate in $\widehat F$ to any element of $F$.
+\end{theorem}
+
+\begin{proof}
+Suppose it is conjugate to $w\in F$.
+We first choose an algebraic one-parameter family of representations
+$\rho:F\to\mathrm{SL}_2(K)$ with
+\[
+ B=\rho(b)=\mathrm{diag}(\lambda,\lambda^{-1}), \qquad
+ H_i=\rho(h_i),
+\]
+where $\lambda$ is transcendental over $\mathbb Q$, the field $K$
+is finite over $\mathbb Q(\lambda)$, and all four entries of every
+$H_i$ are nonzero.
+
+Here is an elementary construction. Embed $F$ in the free group
+on $y_0,\ldots,y_r$ by sending generator $i$ to $y_i y_0$ for
+$1\le i\le r$. These images together with $y_0$ form a basis.
+In the abelianization of the larger group every element of the
+image has zeroth coordinate equal to the sum of all other coordinates.
+Hence no nonidentity image is conjugate to a power of one $y_j$.
+
+With indeterminate $s$, represent $y_j$ by
+\[
+ I+sN_j,\qquad
+ N_j=\begin{pmatrix}1\\j\end{pmatrix}\begin{pmatrix}-j&1\end{pmatrix}.
+\]
+Each $N_j$ squares to zero and has trace zero, so the matrices
+have determinant one and the $n$th power is $I+nsN_j$ for
+every integer $n$. A nonidentity element of $F$ has, up to
+conjugacy, a cyclically reduced image
+$y_{j_1}^{n_1}\cdots y_{j_l}^{n_l}$ where $l\ge2$, every exponent
+is nonzero and cyclically adjacent indices differ. The coefficient
+of $s^l$ in its trace is
+\[
+ \prod_{i=1}^l n_i (j_{i+1}-j_i)\ne0,\qquad j_{l+1}=j_1.
+\]
+In particular the trace of $b$ is nonconstant. Adjoin an eigenvalue
+$\lambda$ of $b$ to $\mathbb Q(s)$ and diagonalize $b$ over the
+resulting field $K$. The equation expressing the trace as
+$\lambda+\lambda^{-1}$ gives transcendence of $\lambda$ and
+finiteness of $K/\mathbb Q(\lambda)$.
+
+The commutator of $b$ and $h_i b h_i^{-1}$ is nontrivial. Indeed
+commuting nontrivial translations in the free group's Cayley
+tree have the same axis. An element preserving that axis acts
+by translation, since the action is free without edge inversions.
+The stabilizer therefore injects into the integer translations
+of the axis and equals $\langle b\rangle$ by the hypothesis on
+$b$. Thus the commutator has nonconstant trace. A zero entry of
+$H_i$ would send one eigenline of $B$ to an eigenline of $B$,
+so $B$ and $H_i B H_i^{-1}$ would be simultaneously triangular
+and the commutator would have trace two. This proves the required
+nonvanishing.
+
+Let $W=\rho(w)$. For each $m\ge1$ take integers $a_i$ representing
+$t_i$ modulo $m$. Define
+\[
+ D_m=\mathrm{tr}(B^{a_1}H_1\cdots B^{a_k}H_k)-\mathrm{tr}(W)
+ =\sum_{\epsilon\in\{1,-1\}^k}
+ c_\epsilon \lambda^{\sum_i\epsilon_i a_i}-\mathrm{tr}(W),
+ \quad
+ c_\epsilon=\prod_i (H_i)_{\epsilon_i,\epsilon_{i+1}},
+\]
+using cyclic subscripts and indexing rows and columns by the two
+signs. In particular every $c_\epsilon$ is nonzero.
+
+Choose a $\mathbb Q(\lambda)$-basis of $K$ beginning with $1$.
+Choose a nonzero $D\in\mathbb Z[\lambda]$ so the structure
+constants for multiplication in this basis and all coordinates
+of the generator matrices and their inverses lie in
+\[
+ A=\mathbb Z[\lambda,\lambda^{-1},D^{-1}].
+\]
+The $A$-span of the basis is thus a finite free commutative
+$A$-algebra $R$ with identity. All our matrices belong to
+$\mathrm{SL}_2(R)$. Choose $N$ large enough that every coordinate
+of $D^N c_\epsilon$ and $D^N\mathrm{tr}(W)$ is an integral
+Laurent polynomial.
+
+For each prime $p$ not dividing $m$, let $\kappa$ be a finite
+field of characteristic $p$ containing all $m$th roots of unity.
+For any such root $\zeta$ with $D(\zeta)\ne0$ we may specialize
+$\lambda$ to $\zeta$. The ring $R\otimes_A\kappa$ is finite and
+our basis remains a basis over $\kappa$. The representation into
+its special linear group extends to $\widehat F$, as this group
+is finite. Since $B^m=I$ there, $b^{t_i}$ has the same image
+as $b^{a_i}$. Conjugacy forces the trace difference to vanish
+in the ring, hence in every coordinate. It follows that all
+coordinates of $D^{N+1}D_m$ vanish at $\zeta$. The extra factor
+of $D$ gives the same conclusion at the remaining roots.
+
+Reducing each coordinate modulo $\lambda^m-1$ gives a polynomial
+of degree less than $m$ over the integers. Its reduction modulo $p$
+has $m$ distinct roots, so is zero. This holds for infinitely
+many primes and proves that the integral remainder vanishes.
+Write $C_\epsilon$ and $T$ for the coordinate vectors of
+$D^{N+1}c_\epsilon$ and $D^{N+1}\mathrm{tr}(W)$.
+
+View their Laurent monomials as basis symbols $[j]$ indexed by
+integers in the ordinary group algebra $\mathbb Q[\widehat{\mathbb Z}]$,
+whose elements have finite support. We have the vector identity
+\[
+ \sum_\epsilon C_\epsilon\left[\sum_i\epsilon_i t_i\right]-T=0.
+\]
+Indeed the image in the group algebra of $\mathbb Z/m\mathbb Z$
+is zero by the preceding divisibility for each $m$. A finite
+collection of distinct profinite integers remains distinct modulo
+some common $m$, by taking a common multiple of finitely many
+separating moduli.
+
+Finally $\widehat{\mathbb Z}/\mathbb Z$ is torsion free. If
+$dt=j\in\mathbb Z$ with $d>0$, reduction modulo $d$ gives $d\mid j$,
+and multiplication by $d$ is injective on $\widehat{\mathbb Z}$.
+Order the finitely generated subgroup of this quotient spanned
+by the classes of the $t_i$ by a translation-invariant total order,
+using a basis of the free abelian group. Choose $\epsilon_i$ so
+that the class of $\epsilon_i t_i$ is positive. This gives the
+unique maximal class of the signed sums, strictly above the zero
+class. All monomials of the corresponding translated vector lie in
+this single class. Its coefficient vector is nonzero, and no other
+term of the identity has any support there. This contradiction
+proves the theorem.
+\end{proof}
+
+\section{Orbits of filling curves}\label{filling-section}
+
+Let $S$ be an oriented surface of finite type without boundary,
+with at least one puncture and negative Euler characteristic.
+Write $F=\pi_1 S$ and $P=\operatorname{PMod}(S)$ for the
+orientation-preserving mapping class group fixing each puncture.
+Use oriented free homotopy classes, identified with conjugacy
+classes in $F$. An essential nonperipheral class is filling if
+its geometric intersection number with every essential
+nonperipheral simple closed curve is positive.
+
+\begin{theorem}\label{filling-orbit}
+For a filling class $[x]$ on $S$, the union in $F$ of the
+conjugacy classes in $P[x]$ is closed in the profinite topology.
+\end{theorem}
+
+Boggi and Zalesskii \cite[Theorem~2.3, p.~4]{BZ} detect geometric
+intersection by homology pairings in covers. Our application
+requires identifying each ordered crossing double coset, which
+we do directly below. For a related use of two nonseparating
+simple curves forming a filling pair on a closed surface, see
+Hou \cite[pp.~1--3]{Hou}. Here a single nonsimple filling
+curve on a punctured surface supplies the crossing lines.
+
+We use the following elementary consequences of subgroup
+separability and conjugacy separability of free groups
+\cite{bfHall,bfDyer}. For $1\ne a\in F$ the closure of
+$\langle a\rangle$ in $\widehat F$ is a copy of
+$\widehat{\mathbb Z}$ via $t\mapsto a^t$, meeting $F$ in
+$\langle a\rangle$. Indeed, the same separability holds for
+every finite-index subgroup of $\langle a\rangle$, inducing
+the full profinite topology. Also, for $x\in F$,
+\[
+ C_{\widehat F}(x)=\overline{C_F(x)}.
+\]
+To see this, for $z\in C_{\widehat F}(x)$ and a finite-index
+normal subgroup $N$ of $F$, write $z=g u$ with $g\in F$ and
+$u\in\overline N$. Then $x$ and $g^{-1}xg$ are conjugate by
+$u$ in the completion of $L=\langle N,x\rangle$. Here $L$ has
+finite index and $g^{-1}xg$ lies in $L$ by reduction modulo $N$.
+The free group $L$ is conjugacy separable, so some $v\in L$
+satisfies $v x v^{-1}=g^{-1}xg$. Multiplication of $v$ on the
+right by a power of $x$ makes $v\in N$. Thus $gv$ centralizes
+$x$ and agrees with $z$ modulo $N$.
+
+Call an automorphism of $\widehat F$ geometric in the following
+argument if it is induced by an orientation-preserving
+homeomorphism fixing the punctures, with an arbitrary choice
+of path for change of basepoint. We take limits of these
+automorphisms on the finite characteristic quotients of $F$.
+For instance one may use the cofinal sequence of intersections
+of all subgroups of index at most $d$, as $d$ tends to infinity.
+
+\begin{lemma}\label{bf-crossing}
+Let $a,b\in F$ be nonperipheral and not proper powers.
+Suppose $\Phi$ is a limit of geometric automorphisms with
+$\Phi(a)=b$. Fix a complete finite-area hyperbolic metric and
+let $A,B$ be the oriented axes of $a,b$ in the universal cover.
+If $g\in F$ and $A$ crosses $gA$, then
+\[
+ \Phi(g)=b^{u(g)} h_g b^{v(g)},\qquad
+ u(g),v(g)\in\widehat{\mathbb Z},\quad
+ h_g\in F\setminus\langle b\rangle,
+\]
+where $B$ crosses $h_gB$. The two exponents are uniquely
+determined modulo $\mathbb Z$.
+\end{lemma}
+\begin{proof}
+For a nonperipheral $c$ which is not a proper power write
+$C$ for its axis. Its stabilizer is $\langle c\rangle$,
+since the deck group acts freely and discretely.
+The elements $d$ with $C$ crossing $dC$ form finitely many
+double cosets $\langle c\rangle d_i\langle c\rangle$,
+one per ordered pair of distinct branches of the closed
+geodesic at a crossing. Indeed the two parameters on the
+parametrizing circle specify the pair of lifts up to deck
+translation and shifts along their axes. There are only finitely
+many such pairs by compactness and transversality. Each double
+coset has a well-defined intersection sign.
+
+These double cosets are closed in $F$. In fact, if
+$c^s d_i c^t=d\in F$ with profinite exponents, then
+$d\notin\langle c\rangle$, since otherwise $d_i$ belongs to
+$F\cap\overline{\langle c\rangle}=\langle c\rangle$.
+If both exponents were nonintegral, Theorem~\ref{trace}
+applied to $c^s d_i c^t d^{-1}=1$ would give a contradiction.
+If one is integral, so is the other by the cyclic intersection
+property above. This also proves uniqueness modulo integers
+in the statement by comparing two expressions and moving
+the outside powers to the opposite side.
+
+Now take a characteristic finite-index subgroup $K$ of $F$,
+and let $e$ be the order of $c$ in $F/K$. In the corresponding
+cover consider the two cycles represented by $c^e$ and
+$d c^e d^{-1}$ in $K$, namely the projections of $C$ and $dC$
+over one period each. Their algebraic intersection number is
+zero if the projected axes coincide. Otherwise each intersection
+of branches lifts to a crossing of $C$ and $k dC$ for some
+$k\in K$, hence comes from a double coset whose image in
+$F/K$ contains the image of $d$. If $C$ crosses $dC$ and
+the images of the crossing double cosets and of $\langle c\rangle$
+are pairwise disjoint, the projected curves are distinct,
+there is at least one crossing and all contributions have
+the same sign. The intersection number is then nonzero.
+Such disjointness holds for all sufficiently deep $K$ by
+the closedness just proved and finiteness of the list.
+Indeed if two products of compact cyclic closures meet, rearranging
+shows that one discrete representative lies in the product for
+the other. The calculation above then puts the representatives
+in the same discrete double coset. Compactness separates the
+disjoint products in a single finite characteristic quotient.
+
+Apply this with $c=a,d=g$. The order $e$ is the same for $a,b$
+since $\Phi$ acts on $F/K$. The algebraic intersection pairing
+on $H_1(K;\mathbb Z)$ is preserved by lifts of the homeomorphisms
+above, including deck transformations. Consequently its extension
+to $H_1(K;\widehat{\mathbb Z})$ is preserved by $\Phi$.
+Indeed $\overline K=\widehat K$, and the induced action on
+each finite abelian quotient $H_1(K;\mathbb Z/m)$ is a limit
+of the corresponding actions. The kernel of reduction to this
+finite homology group is characteristic in $K$, hence characteristic
+and of finite index in $F$. Choose $d\in F$ representing
+$\Phi(g)$ modulo $\overline K$. The image of $g a^e g^{-1}$
+in this completed homology under $\Phi$ is the class of
+$d b^e d^{-1}$, since the extra conjugation by an element of
+$\overline K$ is invisible in the abelianization. Hence the
+intersection for $b,d$ is nonzero. Thus $\Phi(g)$ lies modulo
+each sufficiently deep $K$ in the union of the crossing double
+cosets for $b$. This finite union of products of compact cyclic
+closures is closed in $\widehat F$, proving the assertion.
+\end{proof}
+
+\begin{lemma}\label{bf-turns}
+Under the hypotheses of Lemma~\ref{bf-crossing}, if $[a]$
+is filling, there exists $u\in\widehat{\mathbb Z}$ such that
+$b^{-u}\Phi(F)b^u=F$.
+\end{lemma}
+\begin{proof}
+To a line $gA$ crossing $A$ assign the residue
+$U(gA)=u(g)\bmod\mathbb Z$. The label is independent of
+the representative because $\Phi(a)=b$. Translation of $gA$
+by $a^j$ does not change the label either. Inverting a crossing
+expression gives
+\[
+ U(g^{-1}A)=-v(g)\bmod\mathbb Z.
+\]
+
+Consider a sequence of successive crossing lines $L_i=g_iA$,
+indexed by $i\in\mathbb Z$, satisfying
+$g_{i+k}=\delta g_i$ for some $k\ge1$. We use two cases:
+a finite cycle of distinct lines repeated periodically with
+$\delta=1$, or an infinite sequence of pairwise distinct lines
+with $\delta$ peripheral. Put $d_i=g_i^{-1}g_{i+1}$, so the $d_i$
+are periodic. The product of $k$ consecutive terms is conjugate
+to $\delta$. Its image under $\Phi$ is conjugate in $\widehat F$
+to an element of $F$, since a peripheral conjugacy class is
+preserved by each geometric automorphism and its conjugacy
+class in $\widehat F$ is compact. Write
+$\Phi(d_i)=b^{u_i}h_i b^{v_i}$ as in Lemma~\ref{bf-crossing}.
+Up to cyclic conjugacy the product of the images has the form
+\[
+ b^{t_0}h_0\cdots b^{t_{k-1}}h_{k-1},
+ \qquad t_i=v_{i-1}+u_i
+\]
+with cyclic subscripts.
+
+If any $t_i$ is nonintegral, retain all such powers and
+absorb the integral powers into the intervening words.
+Between consecutive retained powers at $i$ and $j$ in the
+periodic indexing, $i<j\le i+k$, the intervening word is
+\[
+ H=h_i b^{t_{i+1}}h_{i+1}\cdots b^{t_{j-1}}h_{j-1}
+   =b^{-u_i}\Phi(g_i^{-1}g_j)b^{-v_{j-1}},
+\]
+where for $j=i+1$ the word is just $h_i$. If $L_i\ne L_j$
+then $H\notin\langle b\rangle$. Otherwise applying $\Phi^{-1}$
+would give $g_i^{-1}g_j\in F\cap\overline{\langle a\rangle}
+=\langle a\rangle$. The only exception to distinctness is
+a finite cycle with exactly one retained power. In that case
+the original product is the identity and $b^{t_i}H=1$
+already forces $t_i$ integral. In all other cases
+Theorem~\ref{trace} contradicts the conjugacy just established.
+Thus all $t_i$ are integral. Equivalently, at each line $L_i$
+the preceding and following lines have equal labels after
+translation by $g_i^{-1}$.
+
+We explain why these comparisons connect all lines crossing
+$A$. The geodesic of $a$ cuts $S$ into disks and once-punctured
+disks since it fills. Indeed a regular neighborhood of the
+connected geodesic has no essential nonperipheral boundary,
+and the geodesic is contained in no disk or once-punctured
+disk. In the universal cover the complementary components of
+the locally finite union of axes are convex, being intersections
+of open half-planes. Each supporting line occurs along the
+boundary of such a component in at most one side, since the
+intersection with the supporting line is connected and any
+crossing line separates the open segments on either side of a
+crossing point.
+A disk face thus gives a finite cycle of distinct supporting
+lines. For a once-punctured disk the boundary walk of the
+face lifts to a doubly infinite sequence of distinct supporting
+lines, periodic by the peripheral deck translation around
+the puncture. This follows also by lifting the boundary
+circle of the corresponding component outside a small regular
+neighborhood and then shrinking the neighborhood. The peripheral
+element has infinite order, so the boundary walk lifts to a
+line. These arguments allow vertices and edges to be repeated
+in the projected boundary walk.
+
+Take the segment of $A$ between any two consecutive crossing
+points. Either adjacent face gives a comparison of the two
+lines supporting its neighboring sides at the endpoints.
+If several other lines cross $A$ at one point, any two of
+them together with $A$ form a three-line crossing cycle, so
+their labels agree as well. The crossing points are locally
+finite and periodic along $A$. It follows that there is a
+single label, say $u\bmod\mathbb Z$, for every line crossing
+$A$. Since $g^{-1}A$ also crosses $A$ whenever $gA$ does,
+we have $u(g)-u,v(g)+u\in\mathbb Z$. Hence
+$b^{-u}\Phi(g)b^u\in F$ for all such $g$ and also for $g=a$.
+
+These elements generate $F$. Indeed the geodesic graph maps
+surjectively on fundamental groups because all complementary
+components are disks or once-punctured disks. Its full inverse
+image is therefore connected. Any $A$ and $gA$ can be joined
+by a finite chain of crossing axes. The successive changes
+of representatives along the chain are crossing elements,
+with a possible final factor in $\langle a\rangle$.
+Thus $b^{-u}\Phi(F)b^u\subseteq F$. This subgroup is finitely
+generated and dense in $\widehat F$. By Hall's subgroup
+separability theorem \cite{bfHall} it is closed in $F$,
+so equality holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{filling-orbit}]
+Suppose $y\in F$ is in the closure of the stated union.
+By compactness on finite characteristic quotients, a limit
+$\Phi$ of geometric automorphisms satisfies $\Phi(x)=y$.
+Indeed the admissible automorphisms are taken in the closure
+of their image in the product of the finite automorphism
+groups, and the conditions on nested quotients have the finite
+intersection property. In particular $y\ne1$, and $y$ is
+nonperipheral since $\Phi^{-1}$ preserves each oriented
+peripheral conjugacy class and $F$ is conjugacy separable.
+
+Write $x=a^k,y=b^l$ with $k,l>0$ and $a,b$ not proper powers.
+The centralizer calculation above identifies $\Phi$ on the
+two centralizers with an isomorphism of copies of
+$\widehat{\mathbb Z}$ generated by $a$ and $b$. Thus $k$ and
+$l$ differ by a profinite unit, so $k=l$ by all prime
+valuations and $\Phi(a)=b$ by torsion-freeness of
+$\widehat{\mathbb Z}$. Since $[a]$ fills,
+Lemma~\ref{bf-turns} gives an automorphism of $F$ carrying $x$
+to $y$ after conjugating $\Phi$ by $b^{-u}$. Each oriented
+peripheral loop maps to a conjugate of itself in $\widehat F$
+and hence in $F$ by conjugacy separability. The peripheral
+Dehn--Nielsen--Baer theorem \cite[Theorem~8.8]{bfFM} realizes
+the resulting outer automorphism by an orientation-preserving
+homeomorphism fixing each puncture. This proves the assertion.
+\end{proof}
+
+\section{Simultaneous matching of free loops}
+
+Say a group has dense conjugators if, for every pair of discrete
+elements, every conjugator in the completion is a limit of discrete
+conjugators of that pair. In particular this implies conjugacy
+separability. Conversely hereditary conjugacy separability
+implies dense conjugators by the finite-index centralizer
+argument of Section~\ref{filling-section}, since one discrete
+conjugator suffices to reduce to a centralizer. In the other
+direction any finite-index subgroup has its full profinite
+topology, and is open, so dense conjugators imply hereditary
+conjugacy separability.
+
+We use point pushing in the convention making it a homomorphism
+(invert the pushed path if necessary). In particular conjugation
+by a based mapping class acts on the point-pushing subgroup by
+its induced action on based loops
+\cite[pp.~5--6, equation (3) and Lemma~2.2]{bfMcR}.
+
+Write $G_s=\operatorname{PMod}(S_{0,s})$. For $s\ge3$ the
+Birman sequence
+\[
+ 1\longrightarrow D=\pi_1(S_{0,s})\longrightarrow G_{s+1}
+ \longrightarrow G_s\longrightarrow1
+\]
+splits. Choose one old point at infinity. Lift $G_s$ to pure
+braids on the remaining $s-1$ points by requiring linking number
+zero on a fixed pair. This is a section because capping kills
+precisely the full twist \cite[p.~3]{bfBM} and its linking
+number is one. Add one stationary outer strand and cap again.
+In particular $D$ has the full induced profinite topology, by
+extending its characteristic finite quotients. The completed
+sequence is the corresponding split extension. Iterating shows
+that all $G_s$ are residually finite and torsion free, starting
+with the trivial $G_3$.
+
+\begin{lemma}\label{many-loops}
+Let $s\ge3$. Suppose all $G_j$ for $3\le j\le s+1$ have dense conjugators.
+Let a finite list of oriented free loop classes on $S_{0,s}$
+be carried to another discrete list by $z\in\widehat{G_s}$,
+using conjugacy classes in $\widehat D$. Then $z$ is a limit
+of discrete pure classes carrying the entire first list to the
+second, entry by entry.
+\end{lemma}
+
+\begin{proof}
+The action is well defined through the completed Birman
+sequence. The empty list is immediate. For one class choose a lift of $z$ and correct it by
+an element of $\widehat D$ to get an actual conjugator of the
+two point pushes. Apply dense conjugators in $G_{s+1}$ and
+project. In particular, entry by entry, ordinary pure equivalence
+holds. Remove trivial and peripheral powers. We may replace
+each remaining class by its oriented root, recording the same
+positive exponent on both sides. Indeed approximation for that
+one entry and uniqueness of discrete roots imply that the
+completed action also matches the roots. Delete repetitions
+up to inversion, which match in both directions by conjugacy
+separability of $D$. We argue by induction on the length of
+the list, allowing these simplifications at each stage.
+
+Suppose two different classes intersect geometrically. Choose
+representatives $a,b$ with crossing axes. Lift $z$ to an
+automorphism $\Phi$ of $\widehat D$ and adjust by an inner
+automorphism so that $\Phi(a)=a'$ and
+$\Phi(b)=v b' v^{-1}$ with $a',b'$ discrete representatives
+of their target classes. Then
+\[
+ v=(a')^p h (b')^q
+ \quad(p,q\in\widehat{\mathbb Z},\ h\in D).
+\]
+Here is the mixed version of Lemma~\ref{bf-crossing} giving
+this assertion. For two noncommensurable primitive geodesics
+the crossing double cosets are again finite in number, each
+with one sign. Their closures are disjoint. Indeed
+$d=a^r g b^l\in D$ implies
+\[
+ a^r(gbg^{-1})a^{-r}(db^{-1}d^{-1})=1.
+\]
+The two intervening words are outside $\langle a\rangle$,
+so Theorem~\ref{trace} implies $r$ integral, and then so is
+$l$. The same holds with primes, since distinctness up to
+inversion is preserved. Take deep characteristic covers
+separating each finite list of double cosets. Use the elevations
+of $a,b$ at the chosen crossing, each over its own period,
+so their algebraic intersection is nonzero by the sign argument
+of Lemma~\ref{bf-crossing}. On applying $\Phi$ the corresponding
+elevations of $a',b'$ have nonzero intersection, with the second
+translated by the image of $v$ in the deck group. Thus modulo
+every such quotient $v$ belongs to the union of the target
+crossing double cosets. Compactness gives the display.
+
+An inner adjustment by $(a')^{-p}$ therefore sends the two
+based elements to $a',h b'h^{-1}$. Replace the two classes by
+the single free class of Lee's C-test word on the pair, and
+likewise on the target pair \cite[p.~2, Theorem]{Lee}. The new
+lists are still matched by $z$. The test value is nonidentity
+because the two elements do not commute. Induction gives
+approximating discrete matches, each of which matches the two
+original classes by Lee's simultaneous conjugacy property.
+This reduces the problem to pairwise disjoint geodesic images,
+allowing self-intersections.
+
+For each nonsimple root take its geodesic graph. Each face on
+the underlying sphere is an open disk. In each face with at
+least two labels take the circle enclosing all its labels near
+the boundary of the face. It is essential and nonperipheral:
+otherwise the geodesic would lie in a disk or a once-punctured
+disk. These circles are intrinsic up to isotopy. They are exactly
+the essential nonperipheral simple classes disjoint from the
+root and disjoint from every such simple class missing the root.
+Indeed such a simple geodesic lies in a face. If it encloses a
+proper subset of that face's labels, with at least two inside,
+a circle enclosing one of these and one further label in the
+face crosses it by their incompatible partitions. This proves
+the characterization. Add to these circles every simple root
+itself, removing duplicate circles, to form a multicurve $C$.
+The face circles for a graph can be placed close enough to
+the graph to miss all other disjoint graphs, so the whole
+collection is disjoint. On cutting along $C$ each nonsimple
+root occupies a separate component: every other nonsimple
+graph in a face must have at least two labels in that face,
+and is on the far side of its enclosing circle. No other cut
+subdivides the supporting component, as all essential circles
+missing the graph there are peripheral in that component.
+
+Every individual matching sequence supplied by the one-class
+case takes the root's associated circles to the corresponding
+target circles. The labelling identifies the circles of each
+system uniquely by their partitions. Hence $z$ conjugates each
+associated Dehn twist to its target twist. Duplicates agree by
+residual finiteness. Consequently $z$ conjugates the product of
+one positive twist per circle of $C$ to the corresponding
+discrete product. By dense conjugators in $G_s$ take a discrete
+conjugator for the products. The target circles are disjoint:
+their twists commute by conjugacy and residual finiteness, and
+twists in distinct intersecting curves do not commute. Distinct
+source twists stay distinct. By uniqueness of a multitwist's
+support and the labels, the discrete conjugator aligns all
+circles individually. These elementary twist facts follow also
+by testing intersection with simple curves \cite{bfFM}.
+After this alignment $z$ lies in the closure of the stabilizer
+of $C$, by applying dense conjugators again to the multitwist.
+
+The stabilizer maps onto the product of the pure groups of the
+cut components capped by labelled punctures: representatives
+can be chosen fixing the boundary pointwise and glued.
+Each nonsimple target root now lies in the same component as
+its source by the individual matching of its supporting circles
+and their sides. On this component the completed matching of
+the two free classes holds as well. To see this, retain just
+one puncture in each branch beyond its boundaries and forget
+the others. This identifies the component with its capped
+surface up to collars and induces its restriction map on the
+stabilizer. Thus the one-class result for that component
+supplies discrete approximations there. The simple roots
+already match, including orientations since the sides are
+labelled. When $C$ is empty at most one nonsimple root remains.
+
+For clarity about simultaneous approximation, lift $z$ to the
+completion of the stabilizer. The map from this completion onto
+the product of the component completions is open, as a continuous
+surjection of compact groups. In the image of any prescribed
+open coset of the lift, choose a discrete tuple of the required
+component matches. It lifts to a discrete point of that coset:
+the original map is onto, and the kernel of the completed map
+is the closure of the original kernel by right exactness of
+completion. This proves the lemma.
+\end{proof}
+
+\section{Paths between boundary points}\label{path-sect}
+
+Let $V$ be a compact oriented sphere with $s\ge3$ boundary
+components. Some of the $s$ boundary components may instead be labelled
+punctures. We require at least one actual boundary. Put one
+basepoint on each boundary and choose either orientation for
+the based boundary loop $c_i$ at point $i$. Use homotopy classes
+of paths relative to their endpoints, written in traversal
+order. To complete these path sets choose reference paths to
+one common basepoint and complete the resulting free group
+$D$. This construction does not depend on the choices. The
+mapping class group $P$ fixing the boundary pointwise and
+punctures individually acts, and its completion acts on
+completed paths: modulo characteristic finite-index subgroups
+of $D$ the finitely many path sets are finite.
+
+Take a finite list of paths $g_e:i\to j$ and target paths
+$h_e:i\to j$. The indices $i,j$ depend on $e$. For a return
+to the same boundary require both paths outside the boundary
+group. Consider equations
+\begin{equation}\label{path-equations}
+ R(g_e)=c_i^{p_e} h_e c_j^{-q_e}.
+\end{equation}
+We first take independent exponents. Later we impose shared
+integral linear conditions.
+For a fixed $R$ their values are unique even after completion,
+because
+\[
+ \overline{\langle c_i\rangle}\cap
+ h_e\overline{\langle c_j\rangle}h_e^{-1}=1 .
+\]
+For distinct boundaries this follows from independence of the
+two classes in homology. For a return, take a basis containing
+$c_i$ and a finite-index subgroup containing $c_i$ but excluding
+$h_e$, by Hall's theorem. In the corresponding finite covering
+graph, the $c_i$-cycle at the base vertex and that at the
+endpoint of $h_e$ are disjoint. Raise a putative equality of
+powers to the length of the second cycle. In the completed
+abelianization of the subgroup the two sides are now multiples
+of independent cycles, proving the claim.
+
+\begin{lemma}\label{identity-piece}
+Assume the hypotheses of Lemma~\ref{many-loops}. For
+$R\in\widehat P$ and completed exponents, all solutions of
+\eqref{path-equations} are limits of discrete solutions.
+If there is a solution, the discrete exponent vectors form an
+affine lattice. Moreover one can approximate a prescribed
+solution while prescribing any sufficiently close discrete
+exponent vector in that lattice, in the sense that each
+neighborhood of the solution admits all lattice vectors in
+some profinite neighborhood of its vector.
+\end{lemma}
+
+\begin{proof}
+Cap boundary components by marked disks. The map $P\to G_s$
+is onto and its kernel is generated by the boundary twists.
+For each path consider the free class of Lee's test word on
+the pair
+\[
+ (c_i,\ g_e c_j g_e^{-1}).
+\]
+The pair is noncommuting by the same boundary intersection
+property. Equation~\eqref{path-equations} implies matching of
+these free classes. Apply Lemma~\ref{many-loops} simultaneously,
+lifting approximations through $P\to G_s$ by the open coset
+argument there. Each discrete match satisfies the path equations
+for some integer exponents. In fact Lee's theorem gives a
+conjugator of the pairs at $i$, necessarily a power of $c_i$.
+Comparison of the second entries leaves a power of $c_j$ at
+the other end since that peripheral element generates its
+centralizer. Compactness and uniqueness show that all exponents
+converge to the prescribed ones.
+
+We now compute their possible variations. For a discrete map
+fixing each path double coset, the translation exponent on the
+left is the same for every path starting at a given boundary.
+Include reversed paths so that terminal exponents are covered
+as well. Here are details. Give the surface geodesic boundary,
+replacing punctures by small boundary circles if necessary.
+Lift the homeomorphism fixing a chosen lift of the initial
+basepoint. It fixes its boundary line pointwise and commutes
+with the translation $c_i$. All terminal lines reached by
+the lifted paths are distinct from this initial line and lie
+on its interior side. Their two ideal endpoints lie in the
+same open interval of the circle at infinity determined by
+the initial line. They do not share an endpoint with that
+line, by discreteness and compactness of the surface double.
+
+The lift preserves the order of the terminal lines on this
+interval, as seen by taking the left endpoint of each. Indeed
+it extends after doubling to a lift of an oriented homeomorphism
+of a closed hyperbolic surface. Such a lift is a quasi-isometry
+by cocompactness and induces an orientation preserving boundary
+homeomorphism. A left exponent $p_e$ means exactly that the
+terminal line moves by $c_i^{p_e}$. Choose $T=c_i$ or $c_i^{-1}$
+moving to the right. For any two such endpoints $a,b$ choose
+$n$ with $T^n a\le b<T^{n+1}a$. The same inequalities hold for
+their images. The two translation exponents must therefore
+agree. This includes coincident endpoints.
+
+Fix a discrete solution $R_0$ of the unrestricted equations.
+All other discrete solutions differ on the left by maps fixing
+the target double cosets. A boundary twist $T_i$ with suitable
+sign adds one at the starting coordinate of each path starting
+at $i$ and one at the terminal coordinate of each path ending
+there, in the convention of \eqref{path-equations}. This follows
+by following a path through a boundary collar. Consequently
+the variations are exactly
+\[
+ p_e-p_e^0=r_i,\qquad q_e-q_e^0=r_j
+\]
+for independent integers $r_i$ on the used boundaries.
+The maps realizing them are precisely
+$(\prod T_i^{r_i}) R_0 K$, where $K$ fixes all source paths
+as based paths. By density just proved and compactness the
+completed solutions have the same description with completed
+integers and $\overline K$. Approximating this last factor
+independently proves the neighborhood assertion. An empty
+list imposes no constraint.
+\end{proof}
+
+\begin{lemma}\label{cyclic-piece}
+Let $f\in P$. With $R=f^w$ in \eqref{path-equations}, the
+completed solutions for $(w,(p_e,q_e)_e)$ are precisely the
+closure of an integral affine lattice, or are empty.
+\end{lemma}
+\begin{proof}
+First take one path and base $D$ at its initial endpoint.
+Form $M=D\rtimes_f\langle t\rangle$ with $t$ acting by $f$.
+Every finite-index subgroup again has a finitely generated
+free kernel and infinite cyclic quotient, so $M$ has dense
+conjugators by \cite[Corollary~8.3]{bfDHKT}.
+A completed solution gives a conjugator $c_i^{-p_e}t^w$
+of the two test values above. Choose discrete conjugators
+$d t^l$ approaching it. In particular $l$ approaches $w$.
+Lee's theorem in $D$ shows that the pair for $f^l(g_e)$ is
+conjugate to the target pair. As before this supplies integral
+endpoint exponents. Uniqueness and compactness give convergence
+to the prescribed ones. Discrete solutions form a lattice coset
+because acting by $f^l$ and translating the ends by the two
+boundary generators are commuting operations on the path set.
+
+For several paths impose these coset conditions with the same
+time variable. More generally finitely many such conditions on
+integer linear expressions, together with integer linear
+equations, still have the property that every completed solution
+is approximable by simultaneous discrete solutions. Replace each
+coset condition by equality to a fixed representative plus a
+linear combination of generators with new variables. Completed
+coefficients give exactly the closure by compactness. Smith
+normal form of the resulting integer matrix proves density:
+a nonzero diagonal entry dividing an integer in
+$\widehat{\mathbb Z}$ already divides it in $\mathbb Z$, with
+unique quotient, and free coordinates can be approximated
+independently.
+\end{proof}
+
+\section{Cyclic normal forms across a system of cuts}
+\label{tree-section}
+
+Cut a punctured sphere along a nonempty multicurve. Suppose
+$\alpha$ is represented by a homeomorphism fixing each cutting
+circle pointwise and preserving all sides. Put a basepoint on
+each cutting circle, choosing one of them as the global
+basepoint. Use copies of each such point on both adjacent pieces.
+The mapping torus group is
+\[
+ L=F\rtimes_\alpha\langle t\rangle
+\]
+where $F$ is the fundamental group of the uncut sphere and
+$t g t^{-1}=\alpha(g)$. Use a time loop $t_i$ at each basepoint
+and the convention $t_i g=\alpha(g)t_j$ for every path from
+$i$ to $j$. This follows equally by taking the mapping torus
+with the appropriate time orientation. Its fundamental group
+is a tree of groups by van Kampen, with vertex groups the piece
+mapping tori, and edge groups
+$E_i=\langle c_i,t_i\rangle\cong\mathbb Z^2$ on the cuts. The
+loop $c_i$ is oriented the same way on both incident pieces.
+In paths through the tree we leave implicit the crossing from
+one copy of a basepoint to the other. Its time is zero.
+
+Here are details about the topology and normal forms that we
+will need. The groups of the pieces in the fiber are free
+factors of $F$: add neighboring pieces successively, noting
+that the attaching circle belongs to a basis of the new group.
+Thus all fiber piece groups have their full topology in $L$,
+since every characteristic finite quotient of $F$ extends
+by reducing time modulo a multiple of the induced order.
+The vertex and edge groups have their full topology as well:
+the map from the completion of each semidirect product is
+injective on the fiber and induces the identity on completed
+time. In particular the time-zero part of $\overline{E_i}$
+is precisely $\overline{\langle c_i\rangle}$.
+
+Every element of time one is either conjugate into a vertex
+group or represented up to conjugacy by a cyclically reduced
+nonempty circuit of crossings and fiber paths with a single
+time letter at the end. Indeed reduce an ordinary graph of
+groups word and move the time letters to the end using the
+path convention. A path across a piece entering and leaving
+at the same cut must be outside that boundary group, exactly
+the no-backtracking condition. Returning to the global basepoint
+by any fixed fiber path does not affect the argument.
+
+Suppose the second type, with fiber paths $X_l$ from the cut
+$i_{l-1}$ to the cut $i_l$, $1\le l\le n$, $i_n=i_0$, is
+conjugate in $\widehat L$ to a discrete time-one element.
+We allow the first circuit to have completed fiber paths, with
+the same no-backtracking condition using closures. Then the
+second element also has a circuit. Up to cyclic rotation its
+ordered oriented cuts agree and its discrete fiber paths $Y_l$
+satisfy
+\begin{equation}\label{tree-match}
+ Y_l=c_{i_{l-1}}^{r_{l-1}}\alpha^w(X_l)c_{i_l}^{-r_l},
+ \quad r_n=r_0,\qquad r_l,w\in\widehat{\mathbb Z}.
+\end{equation}
+Indices on $r$ refer to occurrences, so two visits to the same
+cut need not have the same parameter.
+
+To prove this statement, take a finite quotient $q$ of $L$.
+Replace each vertex and edge group of the tree by its image
+under $q$, using consistent reference paths, and form the
+discrete fundamental group $D_q$ of this new tree of finite
+groups. The kernel of $D_q\to q(L)$ acts freely on its
+Bass--Serre tree and has finite index. Thus $D_q$ is virtually
+free and is conjugacy separable by Dyer \cite{bfDyer}.
+Under $\widehat L\to\widehat{D_q}$ our completed vertex
+syllables map into the actual finite vertex groups, so the
+two images are conjugate in $D_q$. One may use separate
+reference paths in each vertex from its chosen point to its
+incident edge points. They can be chosen compatibly across the
+tree, so the edge inclusions use exactly the above path
+identifications. Restrict to refinements of a quotient keeping
+every return syllable out of its corresponding edge subgroup,
+possible by the closure condition.
+
+In the Bass--Serre tree the successive crossed edges along the
+first circuit and all translates by powers concatenate without
+backtracking. They form the axis, with translation length the
+number of crossings. Thus the second element cannot be elliptic.
+A conjugator identifies the two oriented axes, so after a
+rotation and a power adjustment their starting lifted edges can
+be matched. The remaining initial adjustment belongs to the
+stabilizer of the starting edge. Comparing the successive lifted
+edges now gives the equations on the full vertex paths $U_l,V_l$
+including time,
+\[
+ V_l=e_{l-1}U_l e_l^{-1},\qquad e_l\in q(E_{i_l}),\quad e_n=e_0 .
+\]
+Indeed at each new edge the difference of the two prefix
+transports is in its stabilizer and the full conjugacy equation
+identifies the last difference with the first. We rotate only
+the second circuit. Lift the parameters into the completed
+edges, retaining the finite choice of rotation. The conditions
+read modulo $q$ in $q(L)$ are closed and have the finite
+intersection property by common refinement. Compactness thus
+gives the full path equations in the completion.
+
+After rotation the time on the second circuit can again be
+placed at the end. For its vertex times $d_l$ set
+$D_l=\sum_{j=1}^l d_j$ for $l<n$ and $D_n=0$. Replace $V_l$
+by $t_{i_{l-1}}^{D_{l-1}}V_l t_{i_l}^{-D_l}$ and $e_l$ by
+$t_{i_l}^{D_l}e_l$. This keeps the second paths discrete.
+The times on both circuits now match at each position. All
+edge times are therefore a common $w$. Taking
+$e_l=c_{i_l}^{r_l}t_{i_l}^{w}$ gives \eqref{tree-match}.
+Conversely integral solutions for discrete circuits imply
+ordinary conjugacy, by multiplying the full equations.
+This normal form argument also gives the usual two-vertex
+amalgam comparison when there is just one cut.
+
+\section{Induction on the number of punctures}
+
+\begin{theorem}\label{allpure}
+For every $m\ge3$ the group $G_m$ is hereditarily conjugacy
+separable.
+\end{theorem}
+\begin{proof}
+We prove dense conjugators by induction from $G_3=1$.
+Suppose the assertion holds through $G_m$. Take $x,y\in G_{m+1}$
+and a specified $z\in\widehat{G_{m+1}}$ with $zxz^{-1}=y$.
+We must approximate $z$ by conjugators of these same two elements.
+
+\medskip
+\noindent\textbf{All projections trivial.}
+We can assume $x\ne1$. Suppose first that every map forgetting
+one point kills $x$, hence also $y$. For $m=3$ the group
+$G_4$ is free of rank two by the Birman sequence and the claim
+holds by hereditary conjugacy separability of free groups.
+For $m\ge4$ use Whittlesey's theorem
+\cite[Theorem~1.1]{bfW}: a nonidentity Brunnian class on this
+sphere is pseudo-Anosov. For any one forgetful sequence, $x$
+is the push of a filling loop. Indeed a representative missing
+an essential nonperipheral simple curve would yield a push
+preserving that curve after placing the basepoint on the loop.
+The curve remains essential after marking the point. Peripheral
+powers also miss such a curve. This would contradict the
+pseudo-Anosov property.
+
+There is also a direct check. For a nontrivial pushing loop
+disjoint from such a curve, the opposite disk contains at least
+two old points. Forget one of those points. The loop is still
+nontrivial: even forgetting all but one point in that disk
+retracts it to its boundary and retains the loop on the original
+side. Since $m-1\ge3$ the Birman injection after the first
+forgetting still detects the push, contrary to hypothesis.
+
+Write $F=\pi_1(S_{0,m})$ for the kernel. Theorem~\ref{filling-orbit}
+and naturality of point pushing give a discrete conjugator:
+the orbit on $F$ under $G_{m+1}$ is exactly the pure orbit with
+all inner adjustments. Thus it suffices to approximate elements
+of the completed centralizer of $x$. For such an element $z$
+let $\Phi$ be its conjugation on $\widehat F$, a limit of
+geometric automorphisms. Write $x=a^k$ with $a$ not a proper
+power and $k>0$. Since $\Phi(a)^k=x$ and the centralizer of
+$x$ in $\widehat F$ is the procyclic closure of $\langle a\rangle$,
+we have $\Phi(a)=a$. Lemma~\ref{bf-turns} gives a profinite
+power of $a$ whose inner action composed with $\Phi$ restricts
+to a discrete automorphism of $F$. It preserves every oriented
+peripheral class by conjugacy separability of $F$, so its
+outer class is geometric and pure by Dehn--Nielsen--Baer
+\cite[Theorem~8.8]{bfFM}.
+
+The congruence subgroup property
+\cite[Theorem~1.1, p.~2]{bfMcR} says that
+$\widehat{G_m}\to\operatorname{Out}(\widehat F)$ is injective:
+the outer actions on characteristic finite quotients have
+cofinal kernels. Thus the projection of $z$ is discrete.
+Choose a discrete lift $g$ of that projection. Now $g^{-1}z$
+is a conjugator in $\widehat F$ of $x$ to $g^{-1}xg$, and
+dense conjugators in $F$ finish this case.
+
+\medskip
+\noindent\textbf{A nontrivial projection.}
+Otherwise fix a forgetful sequence with nonidentity projection
+$u$ of $x$, and denote its quotient by $Q=G_m$, kernel by $F$,
+and forgotten point by $p$. After discrete conjugacy the two
+projections agree by induction. Then the projection $z_0$ of
+$z$ lies in $\overline{C_Q(u)}$. Let $L$ be the preimage of
+$\langle u\rangle$. This is a finitely generated free-by-cyclic
+group. Every finite-index subgroup has the same property, so
+$L$ has dense conjugators by
+\cite[Corollary~8.3]{bfDHKT}.
+
+We record why approximation of the projection will suffice.
+It is enough to approximate $z_0$ by discrete projections of
+actual conjugators. Indeed take a cluster point $z'$ of such
+conjugators with projection $z_0$. Then $(z')^{-1}z$ belongs
+to $\widehat F$ and centralizes $x$. The same centralizing
+equation holds in $\widehat L$ since it is an equation in
+$\widehat F$, on which the map to $\widehat{G_{m+1}}$ is
+injective. Dense conjugators in $L$ approximate this element
+by elements of $C_L(x)$. Their images allow us to approximate
+$z$ by discrete conjugators as required.
+
+If $u$ is pseudo-Anosov then $\langle u\rangle$ has finite
+index in its centralizer by McCarthy's theorem
+\cite[Lemma~4.1]{MCC}. After multiplying $z$ on the right
+by a profinite power $x^{-w}$ and on the left by a discrete
+lift of an inverse coset representative, adjusting $y$ by
+discrete conjugacy, we have a conjugator in $\widehat F$.
+This equation holds in $\widehat L$ by cancellation of time
+as before. Approximate there and undo the adjustments, using
+ordinary powers of $x$ approaching $x^w$.
+
+\medskip
+\noindent\textbf{Cutting a reducible projection.}
+It remains to treat nonidentity reducible $u$. Take its
+canonical reduction system $C$. The centralizer preserves
+each circle and side, since the system is natural under
+conjugation and disjoint nonparallel circles on a sphere give
+distinct partitions of the labels. After cutting, each
+component $V$ has $s(V)$ labels counting both punctures and
+boundaries, with $3\le s(V)\le m-1$. Its capped action is
+identity or pseudo-Anosov by canonical form and torsion freeness.
+We use the usual cutting and capping sequences
+\cite[Sections~2.1--2.2 and 4.3]{MCC} and canonical form
+\cite[Section~13.2]{bfFM}. The pure sphere group acts trivially
+on homology modulo three, so the level hypothesis holds.
+
+Here are useful details of the splittings. The group $P_V$
+fixing the boundaries pointwise maps onto $G_{s(V)}$, with
+central kernel freely generated by boundary twists. For each
+boundary, cap the others and forget all but two of the remaining
+marked points to get the two-strand pure disk group. This
+homomorphism takes the chosen boundary twist to a generator
+and all the other boundary twists to zero. The resulting
+retraction onto the central kernel gives a splitting.
+The stabilizer of $C$ is obtained by gluing these groups:
+it is a direct product of the capped pure groups and one
+infinite cyclic twist factor per cut. Indeed the splittings
+on different components commute and the kernel of cutting is
+precisely the free abelian group of twists on the cuts.
+Each such twist may be placed on either adjacent piece.
+
+Choose representatives for the component coordinates of $u$
+and distribute the twists between their two sides. Denote the
+resulting boundary-fixing maps by $\alpha_V$ and their union
+by $\alpha$. In each identity component, $\alpha_V$ is a
+product of boundary twists. In each pseudo-Anosov component,
+the centralizer of its capped action is cyclic since it is
+torsion free and virtually cyclic. Choose a lift $f_V$ of its
+generator in $P_V$. Then $\alpha_V$ is a power of $f_V$ times
+boundary twists. It follows that $C_Q(u)$ is the image under
+gluing of a product $J$ with factors
+\[
+ J_V=P_V\quad\text{on identity components},\qquad
+ J_V=\langle f_V\rangle\times
+       \langle\text{boundary twists of }V\rangle
+       \quad\text{otherwise}.
+\]
+All these factors commute with their $\alpha_V$ in the respective
+boundary-fixing groups. Put $p$ on a cut by a basepoint choice.
+Gluing then lifts $J$ to $G_{m+1}$, centralizing the lift $t$
+of $u$ obtained from $\alpha$. Its conjugation action on
+$F$ is $\alpha$ by point-pushing naturality, giving exactly
+the description of $L$ in Section~\ref{tree-section}. Nothing
+requires this lift to coincide with the global splitting of
+the forgetful map.
+
+Choose $R\in\widehat J$ over $z_0$, possible by compactness.
+Its lift to the completed ambient group differs from $z$ by
+an element of $\widehat F$. Its action fixes $t$ and acts on
+the paths of each piece by the indicated completed component
+maps. This follows first for discrete maps fixing the cut
+circles pointwise and then by continuity. The resulting action
+on $\widehat F$ commutes with $\alpha$ and extends over
+$\widehat L$ fixing $t$. Consequently $R(x)$ is conjugate to
+$y$ in $\widehat L$, by cancellation of the time coordinate
+as above.
+
+\medskip
+\noindent\textbf{The vertex case.}
+Suppose $x$ is conjugate into a vertex group of $L$ for $V$.
+Select one cut adjacent to $V$ and collapse all other edges.
+Put $p$ on this cut and take $t$ from the same representatives
+as above. For precision let $\gamma:p\to q$ move the original basepoint
+to that cut by an isotopy whose terminal homeomorphism is $h$.
+The identification from the group at $q$ back to that at $p$
+is $g\mapsto h^{-1}gh$. It acts identically on $Q$ and sends
+fiber loops $b$ to $\gamma b\gamma^{-1}$. Thus the time lift
+at $q$ acts on the old fiber by
+$\operatorname{Inn}(\gamma\alpha(\gamma)^{-1})\alpha$,
+so it corresponds to
+$\gamma\alpha(\gamma)^{-1}t_p=\gamma t_q\gamma^{-1}$.
+Indeed two lifts of the same element acting equally on the
+fiber differ by a central element of the free fiber, hence
+coincide. This is exactly the groupoid identification in the
+mapping torus and preserves vertex conjugacy. We again write
+$p$ for the basepoint. After ordinary conjugacy in $L$,
+$x$ lies in the group over the side $A$ containing $V$.
+Write $B$ for the opposite side and let $a,b\ge2$ be their
+numbers of old punctures, $a+b=m$. Take the cut just inside
+$B$ so that $p$ belongs to the $A$ side. Now $x$ preserves
+this displaced cut: it is a point push on the $A$ side times
+$t$, whose representative can be chosen trivial on a collar.
+
+Denote the stabilizers of the displaced and original cuts by
+$H\le G_{m+1}$ and $H_0\le Q$. We have
+\[
+ H\cong\mathbb Z\times G_{a+2}\times G_{b+1},\qquad
+ H_0\cong\mathbb Z\times G_{a+1}\times G_{b+1}.
+\]
+By cutting and the linking-number sections just described,
+forgetting $p$ gives the indicated map of products, using two
+old points for the normalization. Its kernel is
+$F_A=\pi_1(A,p)$: point pushes on this side are the kernel
+in the first capped factor and have zero twist coordinate
+by the choice of old points. Thus $H$ has dense conjugators
+by induction. Its completion has kernel $\widehat{F_A}$ over
+$\widehat H_0$, identified with the closure in $\widehat F$
+since $F_A$ is a free factor.
+
+Lift $z_0$ to $Z\in\widehat H$ whose projection in
+$\widehat H_0$ centralizes $u$. Indeed $C_Q(u)\subset H_0$,
+so lift a limit of these centralizers first to $\widehat H_0$
+by compactness and then to $\widehat H$. In the ambient
+completion write $z=h Z$ with $h\in\widehat F$, using the image
+of $Z$ here. In $\widehat H$ put $ZxZ^{-1}=d x$ with
+$d\in\widehat{F_A}$, and write $y=b_0 x$ with $b_0\in F$.
+Here we may use for $A$ its enlargement to the displaced cut,
+since adding a collar gives a based homotopy equivalence.
+There is a retraction $\rho:F\to F_A$ commuting with the
+action $\eta$ of $x$ on $F$: forget all but one old puncture
+on side $B$, which becomes a once-punctured disk retracting
+to the cut. Both the induced map and inclusion are equivariant
+for a representative of $x$ fixing $p$ and preserving the cut.
+
+Thus $b_0=h d\eta(h)^{-1}$ implies
+$\rho(b_0)=\rho(h)d\eta(\rho(h))^{-1}$. Put $y_0=\rho(b_0)x$.
+Then $\rho(h)Z$ conjugates $x$ to $y_0$ in $\widehat H$,
+and $h\rho(h)^{-1}$ conjugates $y_0$ to $y$ in $\widehat L$.
+Each is a limit of discrete conjugators in its respective
+group. Their products approximate $z$, which finishes this
+case without needing injectivity of the whole map
+$\widehat H\to\widehat{G_{m+1}}$.
+
+\medskip
+\noindent\textbf{The circuit case.}
+Otherwise write $x$ up to conjugacy in $L$ as a cyclically
+reduced circuit of paths $g_l$ followed by time one as in
+Section~\ref{tree-section}. The same description with completed
+paths $R(g_l)$ works for $R(x)$, because the local actions fix
+the respective boundary elements and have continuous inverses.
+Changing representatives by conjugacy in $L$ here leaves the
+existence of a conjugacy in $\widehat L$ unchanged. For each
+discrete choice of component maps a conjugacy in $L$ for the
+changed representatives also gives one in $L$ for the original
+representatives, by undoing those changes.
+
+Apply \eqref{tree-match} to $R(x)$ and $y$. Fix the resulting
+rotation with discrete target paths $h_l$. For every occurrence
+in $V$ we have
+\[
+ (\alpha_V^w R_V)(g_l)=
+ c_{i_{l-1}}^{-r_{l-1}} h_l c_{i_l}^{r_l}.
+\]
+In the convention of \eqref{path-equations}, the two exponents
+are $-r_{l-1}$ and $-r_l$. The same completed integer $w$ occurs everywhere. Put
+$R'_V=\alpha_V^w R_V$, which is in $\widehat{J_V}$. Treat the
+$R'_V$ as the new unknowns. This change is reversible with any
+choice of $w$, since $\alpha_V\in J_V$. We claim the displayed
+system admits integral solutions with the component maps and
+parameters arbitrarily close to the specified ones.
+
+On identity components this is exactly
+Lemma~\ref{identity-piece}, available by $s(V)+1\le m$.
+It gives an affine lattice on the endpoint exponents, with
+arbitrary close realizations as specified there. On every
+other component write $R'_V$ as a power of $f_V$ times
+boundary twists. With the twist signs of
+Lemma~\ref{identity-piece}, subtract the twist variable of each
+incident boundary from the corresponding endpoint exponent.
+Lemma~\ref{cyclic-piece} gives a lattice constraint on these
+differences and the power of $f_V$. A component with no paths
+allows arbitrary approximation. The repeated parameters at
+successive endpoints, including the final and initial ones,
+are shared linear variables. Thus the simultaneous Smith
+normal form argument gives joint discrete approximations to all
+the numeric parameters. Choose the identity-component maps in
+the prescribed neighborhoods by Lemma~\ref{identity-piece}.
+This proves the claim.
+
+Choose ordinary approximations to $w$ and undo the change
+of variables. We obtain discrete $R^*\in J$ approximating
+$R$ for which $R^*(x)$ and $y$ are conjugate in $L$ by the
+converse of \eqref{tree-match}. Such a discrete conjugator
+in $L$ may be taken in $F$: if it has time $j$, multiply
+it on the right by $R^*(x)^{-j}$, since $R^*(x)$ has time one.
+Composing with the lift of $R^*$ gives a genuine conjugator
+in $G_{m+1}$ projecting to the image of $R^*$. These images
+approach $z_0$. The projection argument now gives approximation
+of $z$ itself and completes the induction.
+\end{proof}
+
+\section{From pure mapping classes to braids}
+
+\begin{theorem}\label{braid-general}
+For every $n\ge1$ the Artin braid group $B_n$ is conjugacy
+separable.
+\end{theorem}
+\begin{proof}
+The one-strand group is trivial. For $n\ge2$ the pure braid
+group $P_n$ is $G_{n+1}\times\mathbb Z$ by capping and the
+two-strand linking-number splitting. It is conjugacy separable
+by Theorem~\ref{allpure}, since conjugacy in a direct product
+is coordinatewise.
+
+For nonconjugate $x,y\in B_n$ their powers $x^{n!},y^{n!}$
+lie in $P_n$ and are still nonconjugate in $B_n$ by the
+root theorem of Gonz\'alez-Meneses
+\cite[Corollary~1.2]{bfGM}. For each representative $s$ of
+a coset $P_n s$ choose a finite quotient of $P_n$ separating
+$x^{n!}$ and $s y^{n!}s^{-1}$ up to conjugacy. Intersect the
+kernels and take the normal core in $B_n$. This has finite
+index, and a conjugator of $y$ to $x$ modulo that core would
+lift to some $p s$ with $p\in P_n$. Taking the indicated
+powers contradicts the separation for $s$. This proves the
+claim.
+\end{proof}
+
+\paragraph{Contributions and status.}
+OpenAI Codex agents (GPT-6) developed this research manuscript.
+The coordinator developed the trace obstruction, the punctured
+sphere reduction, the induction and the simultaneous path
+matching strategy. The orbit agent developed the filling argument,
+the centralizer reduction and the support matching for disjoint
+classes. The sumcheck agent simplified the matrix construction
+and verified the path parameters and normal forms. The audit
+agent developed the retraction argument in the vertex case and
+checked the cutting maps and external inputs. The argument
+awaits independent peer review and has not been formally verified
+in Lean. Original contributions are under CC BY 4.0.
+
+\begin{thebibliography}{99}
+\bibitem{Kou} \emph{The Kourovka Notebook}, 21st ed., December
+2026, Problem 14.12, p.~76.
+\url{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf}
+\bibitem{Meir} E.~Meir, Are braid groups conjugacy separable?,
+MathOverflow 237029, 22 April 2016.
+\url{https://mathoverflow.net/questions/237029}
+\bibitem{Datta} A.~Datta, \emph{The braid group $B_3$ in the
+framework of continued fractions}, Theorem 4.4, pp.~18--19.
+\url{https://arxiv.org/pdf/2008.02262v1}
+\bibitem{JKLT} K.~Jakob, M.~Kamgarpour, I.~Le and M.-T.~Q.~Trinh,
+\emph{Algebraic loops, braids, and tropicalization}, p.~7.
+\url{https://arxiv.org/pdf/2609.12074}
+
+\bibitem{bfBM}
+R.~W. Bell and D.~Margalit,
+\emph{Injections of Artin groups}, arXiv:math/0501051v2.
+\bibitem{bfDHKT}
+F.~Dahmani, S.~Hughes, M.~Kudlinska and N.~Touikan,
+\emph{Free-by-cyclic groups are conjugacy separable},
+arXiv:2509.22346v2, Corollary 8.3.
+\bibitem{bfDyer}
+J.~L. Dyer, Separating conjugates in free-by-finite groups,
+\emph{J. London Math. Soc.} (2) \textbf{20} (1979), 215--221.
+\bibitem{bfFM}
+B.~Farb and D.~Margalit,
+\emph{A Primer on Mapping Class Groups},
+Princeton University Press, 2012.
+\bibitem{bfGM}
+J.~Gonz\'alez-Meneses, The $n$th root of a braid is unique up to
+conjugacy, \emph{Algebr. Geom. Topol.} \textbf{3} (2003), 1103--1118. \url{https://arxiv.org/pdf/math/0306070v2}
+\bibitem{bfHall}
+M.~Hall, Jr., Coset representations in free groups,
+\emph{Trans. Amer. Math. Soc.} \textbf{67} (1949), 421--432.
+\bibitem{bfMcR}
+D.~B. McReynolds, \emph{The congruence subgroup problem for pure
+braid groups: Thurston's proof}, arXiv:0901.4663v2.
+\bibitem{bfW}
+K.~Whittlesey, Normal all pseudo-Anosov subgroups of mapping
+class groups, \emph{Geom. Topol.} \textbf{4} (2000), 293--307. \url{https://arxiv.org/pdf/math/9906133}
+\bibitem{BZ}
+M.~Boggi and P.~Zalesskii, \emph{Characterizing closed curves on
+Riemann surfaces via homology groups of coverings},
+\url{https://arxiv.org/pdf/1111.2373v5}.
+\bibitem{Hou}
+Y.~Hou, \emph{Cubical residual complexes and profinite rigidity
+of real hyperbolic lattices}, \url{https://arxiv.org/pdf/2609.16020v2}.
+\bibitem{Lee} D.~Lee, \emph{On certain C-test words for free groups},
+\url{https://arxiv.org/pdf/math/0103108v1}.
+\bibitem{MCC} R.~Jim\'enez Rolland, P.~L.~Le\'on \'Alvarez
+and L.~J.~S\'anchez Salda\~na, \emph{Commensurators of abelian
+subgroups and the virtually abelian dimension of mapping
+class groups}, \url{https://arxiv.org/pdf/2303.16961v1}.
+\end{thebibliography}
+\end{document}
