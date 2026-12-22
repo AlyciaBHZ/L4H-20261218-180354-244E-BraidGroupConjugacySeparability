@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Conjugacy separability of Artin braid groups\\
+from profinite rigidity of cusped hyperbolic mapping tori}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reduce conjugacy separability of all Artin braid groups to
+a rigidity assertion about torsion-free nonuniform lattices in
+$\mathrm{PSL}_2(\mathbb C)$. It is stated in preprints by Xiaoyu Xu
+and by Yong Hou.
+We track the markings on the fiber to obtain pure conjugacy for
+pseudo-Anosov classes on punctured spheres. For reducible classes,
+Liu's equivariant identification of the geometric decompositions
+of the mapping tori recovers the labelled splitting of the sphere
+by mod-two homology. Forgetful maps isolate the pieces and the
+individual twist exponents. This manuscript is conditional on the
+stated lattice rigidity result. The separate four-strand argument
+in our companion manuscript does not require it.
+\end{abstract}
+
+\section{Statement and scope}
+
+A group $G$ is conjugacy separable if, for all nonconjugate
+$x,y\in G$, there is a normal subgroup $N$ of finite index in $G$
+such that their images in $G/N$ are nonconjugate. Equivalently,
+if two elements of $G$ become conjugate in $\widehat G$, the
+profinite completion, they must be conjugate in $G$. Indeed a
+conjugator in every finite quotient implies one in the completion
+by compactness, using a common refinement for any finite list of
+quotients.
+
+\begin{theorem}\label{main}
+Assuming the rigidity hypothesis below, the Artin braid group
+$B_n$ is conjugacy separable for every integer $n\ge1$.
+\end{theorem}
+
+Here $B_n$ has generators $\sigma_i$ for $1\le i<n$, with
+$\sigma_i \sigma_{i+1} \sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}$
+whenever both generators exist, and $\sigma_i\sigma_j=\sigma_j\sigma_i$
+for $|i-j|>1$. The question for $n\ge3$ is Problem 14.12 of
+the Kourovka Notebook~\cite{Kou}, attributed to Yu.~I.~Merzlyakov
+and J.~S.~Birman and signed by V.~G.~Bardakov. See also the question
+of E.~Meir~\cite{Meir}. The three-strand case has a written proof
+in Datta~\cite[Theorem~4.4]{Datta}. Jakob, Kamgarpour, Le and
+Trinh~\cite[Section~2.1.3]{JKLT} list the case $n\ge4$ as open.
+
+We write $S_{0,m}$ for a sphere with $m$ labelled punctures.
+Homeomorphisms in the pure group preserve orientation and fix
+each puncture. We may equivalently blow up the punctures to
+boundary circles, allowing unrestricted motion on each circle
+during isotopies. Thus there are no extra twists at the original
+punctures.
+
+
+\section{The pseudo-Anosov case}\label{pseudo-section}
+
+We state explicitly the outside result used in the all-rank
+argument. Our source is the August 2026 preprint of
+X.~Xu~\cite[Theorems~1.2 and 1.6, pp.~2--3]{Xu}.
+Theorem 2.9 of Y.~Hou~\cite[p.~18]{Hou} also states the
+required rigidity property, even allowing torsion. Either source
+would suffice. The exact input is as follows.
+
+\medskip
+\noindent\textbf{Rigidity hypothesis.}
+Given torsion-free nonuniform lattices $\Gamma,\Delta$ in
+$\mathrm{PSL}_2(\mathbb C)$ and an isomorphism
+$\Psi:\widehat\Gamma\to\widehat\Delta$, there exist an isomorphism
+$D:\Gamma\to\Delta$ and $z\in\widehat\Delta$ such that
+$\Psi=\operatorname{Inn}(z)\widehat D$.
+\medskip
+
+This is precisely Xu's Proposition 16.3 on page 88, with the meaning of
+a genuine isomorphism specified on page 24. Alternatively, Xu's Theorem 1.2 supplies an abstract isomorphism $D_0$,
+since the profinite completions determine the same finite quotients.
+Apply the surjectivity in his Theorem 1.6 to the automorphism
+$\widehat D_0^{-1}\Psi$ of $\widehat\Gamma$. It agrees up to inner
+automorphism with the completion of an automorphism of $\Gamma$.
+Composition with $D_0$ gives the stated form. We use only this
+consequence. We have not independently verified the full rigidity
+proofs in either preprint.
+
+\begin{theorem}\label{pseudo}
+Assume the rigidity hypothesis. Let $f,g$ be pseudo-Anosov
+elements of the pure mapping class group $P$ of an oriented
+sphere with $m\ge4$ labelled punctures. If they are conjugate
+in $\widehat P$, then they are conjugate in $P$.
+\end{theorem}
+\begin{proof}
+Let $F$ be the fundamental group of the punctured sphere.
+Represent the outer actions by automorphisms $\alpha,\beta$ of
+$F$, choosing a basepoint path for each. For each characteristic
+finite quotient of $F$, the outer action of $P$ has finite image.
+A conjugator in $\widehat P$ can be approximated on these finite
+actions by elements of $P$. Lift these elements to automorphisms
+via basepoint paths. Passing to a convergent subnet in the product
+of finite automorphism groups gives a continuous automorphism
+$\phi$ of $\widehat F$. We can use nested cofinal characteristic
+subgroups because $F$ is finitely generated. On every such quotient,
+$\phi\widehat\alpha\phi^{-1}$ agrees with $\widehat\beta$ up to
+an inner automorphism. The conditions on the inner conjugator are
+closed and nested in $\widehat F$, so compactness gives a single
+$c\in\widehat F$ with
+\[
+ \phi\widehat\alpha\phi^{-1}=\operatorname{Inn}(c)\widehat\beta.
+\]
+Moreover $\phi$ preserves each oriented peripheral conjugacy class
+in the completion, as every approximating lift does and profinite
+conjugacy classes are compact.
+
+Let $\Gamma=F\rtimes_\alpha\mathbb Z$ and
+$\Delta=F\rtimes_\beta\mathbb Z$, with stable letters $s,t$
+acting by the indicated automorphisms. These are the mapping
+torus groups, up to the choice of generator of the base circle
+made consistently in both groups. They are torsion-free nonuniform
+lattices by hyperbolization for pseudo-Anosov mapping tori
+(see the description of the hyperbolic pieces in
+\cite[p.~44]{jsjLiu}). Their completions are the corresponding semidirect
+products of $\widehat F$ with $\widehat{\mathbb Z}$. Indeed the
+action extends on every characteristic finite quotient and
+each such quotient embeds in its finite semidirect product with
+the cyclic image of the action. Thus the induced topology on the
+fiber is full, and the split extension of the completions follows
+by compactness and density.
+
+There is now an isomorphism
+$\Psi:\widehat\Gamma\to\widehat\Delta$ acting by $\phi$ on the
+fiber and sending $s$ to $ct$. The displayed relation verifies
+compatibility on the generator and hence by continuity on its
+procyclic closure. This homomorphism is an isomorphism on the
+kernel and the quotient, so is an isomorphism. It respects the
+projection to $\widehat{\mathbb Z}$.
+
+Write $\Psi=\operatorname{Inn}(z)\widehat D$ by the hypothesis.
+The inner factor acts trivially on the projection. Thus $D$
+preserves the maps to $\mathbb Z$, since
+$\mathbb Z\to\widehat{\mathbb Z}$ is injective. In particular
+$D$ restricts to an isomorphism $d:F\to F$, and $D(s)=vt$ for
+some $v\in F$. Although $z$ need not belong to the fiber,
+conjugation by $z$ on $\widehat F$ preserves each oriented
+peripheral conjugacy class in $\widehat F$. This holds for every
+element of $\Delta$, since $\beta$ preserves these classes, and
+extends to the closure by continuity and compactness. Hence $d$
+preserves these classes in $\widehat F$ and therefore in $F$ by
+conjugacy separability of free groups \cite{bfDyer}.
+By the peripheral Dehn--Nielsen--Baer theorem
+\cite[Theorem~8.8]{bfFM}, $d$ represents a pure orientation-preserving
+mapping class. The orientation is fixed because each oriented
+peripheral class is preserved individually. In particular its
+nonzero integral homology class is not negated. Applying $D$ to
+the defining relation of the mapping torus gives
+$d\alpha d^{-1}=\operatorname{Inn}(v)\beta$, exactly conjugacy
+in the pure mapping class group.
+\end{proof}
+
+\section{Reduction to pseudo-Anosov classes on punctured spheres}
+\label{jsj-section}
+
+Write $G_j=\operatorname{PMod}(S_{0,j})$ for the pure
+orientation-preserving mapping class group of the sphere
+with $j$ labelled punctures.
+
+\begin{theorem}\label{jsj-reduce}
+Fix $n\ge3$. Suppose that for every $4\le j\le n$, any two
+pseudo-Anosov elements of $G_j$ conjugate in $\widehat G_j$
+are conjugate in $G_j$. Then $G_n$ is conjugacy separable.
+\end{theorem}
+
+We recover the labels on the reduction system from mod-two
+homology of the fiber. This avoids having to recognize the
+individual boundary tori in an unmarked decomposition graph.
+
+\begin{lemma}\label{jsj-splits}
+If $f,g\in G_n$ are conjugate in $\widehat G_n$, their canonical
+reduction systems determine identical sets of unordered
+bipartitions of the labelled punctures.
+\end{lemma}
+\begin{proof}
+Replace the punctures by boundary circles to obtain a compact
+surface $S$, allowing the boundary circles to move by isotopy.
+Put $F=\pi_1 S$. The action of $G_n$ on $F$ up to inner
+automorphisms gives an action of $\widehat G_n$ on $\widehat F$
+up to inner automorphisms. Indeed one can take the actions on
+the characteristic quotients obtained by intersecting all
+subgroups of bounded index. A compatible outer action lifts
+element by element to automorphisms of $\widehat F$ by compactness,
+and the kernel of passage to all these outer actions consists
+of inner automorphisms, again by compactness.
+Thus a profinite conjugator gives a conjugating outer
+automorphism represented by $\phi\in\operatorname{Aut}(\widehat F)$.
+It acts trivially on $H_1(S;\mathbb F_2)$, since the puncture
+loops generate this space and the pure group fixes each of
+their homology classes.
+
+Take Nielsen--Thurston normal forms for $f,g$ and their mapping
+tori $M_f,M_g$. There is an aligned isomorphism
+\[
+ \Psi:\widehat{\pi_1 M_f}\longrightarrow\widehat{\pi_1 M_g}
+\]
+restricting on the completed fiber to $\phi$, where aligned
+means preserving the projection to $\widehat{\mathbb Z}$
+\cite[Definition~3.6 and Proposition~3.7]{jsjLiu}.
+Indeed each completed mapping-torus group is
+$\widehat F\rtimes\widehat{\mathbb Z}$, by using characteristic
+finite quotients of $F$ and the finite orders of the induced
+monodromies. If $\alpha_f,\alpha_g$ are the automorphisms
+induced by conjugation by the positive stable letters $s_f,s_g$,
+then $\phi\alpha_f\phi^{-1}=\operatorname{Inn}(w)\alpha_g$
+for some $w\in\widehat F$. Sending $s_f$ to $w s_g$ gives the
+claimed isomorphism.
+
+Each curve in the reduction system is fixed with its sides.
+Indeed each side contains punctures, and two disjoint curves
+with the same bipartition cobound an unpunctured annulus and
+are isotopic. Thus the reduction annuli suspend to thickened
+tori, one per curve. By the mapping-torus description in
+\cite[pp.~37, 44]{jsjLiu}, these correspond to the edge centers
+in the geometric decomposition. Liu's equivariance theorem
+\cite[Theorem~12.8, p.~48]{jsjLiu} applies to these compact
+surfaces of negative Euler characteristic with procongruently
+conjugate monodromies and to the aligned isomorphism above.
+Together with \cite[Proposition~12.5, p.~46]{jsjLiu}, it gives
+a bijection of reduction tori carrying their closed subgroups
+to one another up to conjugacy under $\Psi$. More explicitly,
+an edge center in the universal tree has stabilizer the torus
+subgroup. In the profinite tree its stabilizer is the closure
+of that subgroup, and every profinite lift is in the orbit of
+an ordinary lift. Equivariance identifies the stabilizers.
+
+For a reduction curve $c$, the torus group is generated by $c$
+in the fiber and an element $z$ projecting to $1$. The generators
+commute. Its closure consists of products $c^u z^v$ with
+$u,v\in\widehat{\mathbb Z}$ by compactness. The intersection with
+the completed fiber is consequently $\overline{\langle c\rangle}$.
+The action by conjugation of the whole completed mapping-torus
+group on the mod-two homology of its fiber is trivial, since
+the monodromy is pure. It follows that corresponding torus
+subgroups give exactly the same subspace of $H_1(S;\mathbb F_2)$
+on taking these intersections.
+
+Using the puncture loops to identify this homology with
+$\mathbb F_2^n/\langle(1,\ldots,1)\rangle$, the subspace
+for $c$ is the line generated by the indicator of either
+side. This follows by taking the boundary of that side of $S$.
+The line has a unique nonzero vector, determining the subset
+up to complementation. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{jsj-reduce}]
+Let $f,g\in G_n$ be conjugate in $\widehat G_n$. By
+Lemma~\ref{jsj-splits}, a pure homeomorphism takes the
+reduction system of $f$ to that of $g$. To see this, root the
+dual tree at the leaf of puncture $1$, including all punctures
+as labelled leaves. The sides avoiding $1$ form a nested or
+disjoint family. Including the singleton leaves other than $1$
+and the full set of labels other than $1$, containment gives
+the tree by assigning to each proper member its minimal strict
+superset as parent. Attach leaf $1$ to the top vertex.
+Corresponding complementary components are spheres with the
+same marked ends. Orientation-preserving homeomorphisms of
+these components matching the indicated ends can be chosen
+to agree along each gluing circle, by adjustment on collars.
+Conjugate $f$ accordingly and denote the common system by $C$.
+
+For each complementary component $V$, mark its punctures and
+replace its incident cut circles by punctures, obtaining a sphere
+with $j(V)\ge3$ marked points. Select one original puncture for
+each of these points. For an actual puncture take itself, and
+for a cut circle take any puncture in the branch beyond that
+circle. The choices are distinct. Forgetting all other punctures
+defines a homomorphism
+\[
+ p_V:G_n\longrightarrow G_{j(V)}.
+\]
+On elements preserving $C$ and its sides this computes the
+capped restriction to $V$, with the indicated identification of
+marked points. Indeed such elements have representatives fixing
+all cut circles pointwise. After forgetting, each attached branch
+is a disk with just one marked point, whose mapping class group
+relative to the boundary is trivial. In particular the boundary
+twists vanish in this projection.
+
+The two projected elements are profinitely conjugate, since
+$p_V$ is defined on all of $G_n$. By Nielsen--Thurston theory
+each is periodic or pseudo-Anosov. The pure groups $G_j$ are
+torsion free for $j\ge3$ by the Birman exact sequence
+\cite[pp.~5--6]{bfMcR} starting at $G_3=1$. A pseudo-Anosov
+element cannot be profinitely conjugate to the identity.
+Indeed it moves an essential simple closed curve, and conjugacy
+separability of the free surface group separates the original
+and moved oriented loop classes on a finite characteristic
+quotient, by shrinking the kernel if necessary. The induced
+outer automorphism on that quotient is nontrivial.
+Thus both projections are trivial or both are pseudo-Anosov.
+In the latter case the hypothesis gives a conjugator in
+$G_{j(V)}$.
+
+All these conjugators lift simultaneously to a pure homeomorphism
+preserving $C$. For each $V$ lift the chosen mapping class to
+one fixing its cut circles pointwise by the capping homomorphism
+\cite[Proposition~3.19]{bfFM}, and glue the lifts. After a further
+conjugation of $f$, the restrictions now agree on all capped
+components. The kernel statement of the same capping theorem
+on each component shows that
+\[
+ g f^{-1}=\prod_{c\in C}T_c^{m_c},
+\]
+where $T_c$ denotes a Dehn twist about $c$. Indeed the only
+ambiguities before gluing are twists about the cut circles.
+
+Finally fix $c\in C$. At each endpoint of its edge in the dual
+tree choose two distinct branches other than the edge itself,
+and one puncture from each of these four branches. Such choices
+exist since every internal vertex has degree at least three.
+On forgetting all other punctures, $c$ still separates two
+pairs, whereas every other cut bounds a side with at most one
+selected puncture. Thus the image of $gf^{-1}$ in $G_4$ is
+a single twist to the power $m_c$. A twist separating two pairs
+has infinite order in the abelianization of $G_4$. In the
+identification $G_4\cong\pi_1(S_{0,3})$ obtained by forgetting
+one selected puncture, it is the push of that puncture around
+its partner, up to sign. Indeed the push is the difference of
+the twists on the two sides of the loop, of which the peripheral
+one is trivial. The resulting peripheral homology class on the
+three-punctured sphere is primitive. But the projections of
+$f$ and $g$ have equal images in every finite abelian quotient,
+forcing $m_c=0$. This holds for every $c$, including vacuously
+when $C$ is empty. Hence $f$ and $g$ are conjugate in $G_n$.
+\end{proof}
+
+
+
+
+\section{Returning to braids}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first two braid groups are respectively trivial and infinite
+cyclic, and the case $n=3$ follows from Datta. Take $n\ge4$.
+Theorems~\ref{pseudo} and~\ref{jsj-reduce} imply that the pure
+mapping class group of $S_{0,n+1}$ is conjugacy separable.
+
+The pure braid group $P_n$ is the kernel of the permutation map
+to the symmetric group on $n$ letters. Capping the boundary of
+the braid disk with a marked disk identifies the quotient of
+$P_n$ by the full twist $z$ with the pure mapping class group
+of $S_{0,n+1}$ \cite[p.~3]{bfBM}. The full twist is central.
+Forgetting all strands except the first two gives a homomorphism
+$P_n\to P_2\cong\mathbb Z$ taking $z$ to a generator. Its kernel
+therefore maps isomorphically onto $P_n/\langle z\rangle$ and
+$P_n$ is a direct product of that kernel with $\langle z\rangle$.
+A nonconjugate pair in a direct product projects to a nonconjugate
+pair in some factor, so $P_n$ is conjugacy separable.
+
+Take $x,y$ nonconjugate in $B_n$ and set $k=n!$. Then $x^k,y^k$
+lie in $P_n$ and remain nonconjugate in $B_n$ by
+Gonz\'alez-Meneses~\cite[Corollary~1.2, p.~1104]{bfGM}.
+For each representative $r$ of a coset $rP_n$, choose a finite
+quotient of $P_n$ in which $x^k$ and $r^{-1}y^k r$ remain
+nonconjugate. Let $L$ be the intersection of these finitely many
+kernels and $N$ its normal core in $B_n$. The subgroup $L$ has
+finite index in $B_n$, so the kernel $N$ of the action on its
+cosets also has finite index. If a conjugator existed in $B_n/N$,
+lift it to $rp$ with $p\in P_n$. Taking powers and using normality
+would give
+\[
+ p x^k p^{-1} \equiv r^{-1}y^k r \pmod N .
+\]
+Since $N$ is contained in the chosen kernel for $r$, this contradicts
+the separation in that quotient. This completes the reduction.
+\end{proof}
+
+\paragraph{Contributions and verification.}
+OpenAI Codex agents (GPT-6) prepared this manuscript. The
+coordinating agent developed the marked mapping-torus and
+finite-index arguments. The orbit agent identified the rigidity
+input and developed the reduction for labelled decompositions.
+The audit agent checked the mapping-torus argument. This is a
+research manuscript for independent review. The complete argument
+has not been checked in Lean. Original contributions are under
+CC BY 4.0.
+
+
+\begin{thebibliography}{99}
+\bibitem{Kou} \emph{The Kourovka Notebook}, 21st ed., December
+2026, Problem 14.12, p.~76.
+\url{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/12/21tkt-2.pdf}
+\bibitem{Meir} E.~Meir, Are braid groups conjugacy separable?,
+MathOverflow 237029, 22 April 2016.
+\url{https://mathoverflow.net/questions/237029}
+\bibitem{Datta} A.~Datta, \emph{The braid group $B_3$ in the
+framework of continued fractions}, Theorem 4.4, pp.~18--19.
+\url{https://arxiv.org/pdf/2008.02262v1}
+\bibitem{JKLT} K.~Jakob, M.~Kamgarpour, I.~Le and M.-T.~Q.~Trinh,
+\emph{Algebraic loops, braids, and tropicalization}, p.~7.
+\url{https://arxiv.org/pdf/2609.12074}
+
+\bibitem{bfBM}
+R.~W. Bell and D.~Margalit,
+\emph{Injections of Artin groups}, arXiv:math/0501051v2.
+\bibitem{bfDyer}
+J.~L. Dyer, Separating conjugates in free-by-finite groups,
+\emph{J. London Math. Soc.} (2) \textbf{20} (1979), 215--221.
+\bibitem{bfFM}
+B.~Farb and D.~Margalit,
+\emph{A Primer on Mapping Class Groups},
+Princeton University Press, 2012.
+\bibitem{bfGM}
+J.~Gonz\'alez-Meneses, The $n$th root of a braid is unique up to
+conjugacy, \emph{Algebr. Geom. Topol.} \textbf{3} (2003), 1103--1118. \url{https://arxiv.org/pdf/math/0306070v2}
+\bibitem{bfMcR}
+D.~B. McReynolds, \emph{The congruence subgroup problem for pure
+braid groups: Thurston's proof}, arXiv:0901.4663v2.
+
+\bibitem{jsjLiu}
+Y.~Liu, \emph{Mapping classes are almost determined by their
+finite quotient actions}, arXiv:1906.03602v3.
+\bibitem{Xu}
+X.~Xu, \emph{Profinite rigidity in lattices of
+$\mathrm{PSL}(2,\mathbb C)$}, arXiv:2608.07350v1, 7 August 2026,
+pp.~2--3, 24 and 88--90.
+\url{https://arxiv.org/pdf/2608.07350v1}
+\bibitem{Hou}
+Y.~Hou, \emph{Cubical residual complexes and profinite rigidity
+of real hyperbolic lattices}, arXiv:2609.16020v2, 30 September 2026,
+Theorem~2.9, p.~18, proof on pp.~87--88.
+\url{https://arxiv.org/pdf/2609.16020v2}
+\end{thebibliography}
+\end{document}
